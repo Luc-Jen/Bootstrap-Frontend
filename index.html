@@ -77,10 +77,10 @@
                             <h2 class="card-title h5">5 nächste Strom-Tankstellen</h2>
                             <div id="charging-output" class="output-box my-3">Noch keine Tankstellen geladen</div>
                             <button class="btn btn-primary w-100" id="charging-btn">Tankstellen in Winterthur laden</button>
-                            <div class="input-group mt-3">
-                                <input type="text" class="form-control" id="charging-plz" placeholder="PLZ, z. B. 8400" inputmode="numeric">
-                                <button class="btn btn-outline-primary" id="charging-plz-btn">Nach PLZ suchen</button>
-                            </div>
+                            <form class="input-group mt-3" id="charging-form" autocomplete="off">
+                                <input type="text" class="form-control" id="charging-plz" name="plz" placeholder="PLZ, z. B. 8400" maxlength="4">
+                                <button type="submit" class="btn btn-outline-primary" id="charging-plz-btn">Nach PLZ suchen</button>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -93,10 +93,10 @@
                             <h2 class="card-title h5">Karte</h2>
                             <div id="map-output" class="output-box my-3">Karte erscheint hier</div>
                             <button class="btn btn-primary w-100" id="map-btn">Karte anzeigen</button>
-                            <div class="input-group mt-3">
-                                <input type="text" class="form-control" id="map-place" placeholder="Ort, z. B. Bern">
-                                <button class="btn btn-outline-primary" id="map-place-btn">Ort suchen</button>
-                            </div>
+                            <form class="input-group mt-3" id="map-form" autocomplete="off">
+                                <input type="text" class="form-control" id="map-place" name="ort" placeholder="Ort, z. B. Bern">
+                                <button type="submit" class="btn btn-outline-primary" id="map-place-btn">Ort suchen</button>
+                            </form>
                         </div>
                     </div>
                 </div>

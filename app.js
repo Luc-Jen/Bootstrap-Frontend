@@ -223,15 +223,17 @@ $(function () {
     $("#bitcoin-btn").on("click", loadBitcoin);
     $("#weather-btn").on("click", loadWeather);
     $("#charging-btn").on("click", loadChargingWinterthur);
-    $("#charging-plz-btn").on("click", searchChargingByPlz);
+    $("#charging-form").on("submit", function (e) {
+        e.preventDefault();
+        searchChargingByPlz();
+    });
     $("#map-btn").on("click", function () {
         showMap(WINT_LAT, WINT_LON, "Winterthur");
     });
-    $("#map-place-btn").on("click", searchPlace);
-
-    // Enter-Taste in den Eingabefeldern
-    $("#charging-plz").on("keydown", (e) => e.key === "Enter" && searchChargingByPlz());
-    $("#map-place").on("keydown", (e) => e.key === "Enter" && searchPlace());
+    $("#map-form").on("submit", function (e) {
+        e.preventDefault();
+        searchPlace();
+    });
 
     // Klick auf eine Tankstelle -> Karte zentrieren
     $("#charging-output").on("click", "button", function () {

@@ -38,11 +38,10 @@
     border: 0;
     box-shadow: 0 0.5rem 1.5rem rgba(var(--bs-primary-rgb), 0.12);
     border-top: 5px solid var(--bs-primary);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: box-shadow 0.2s ease;
 }
 
 .feature-card:hover {
-    transform: translateY(-6px);
     box-shadow: 0 1rem 2rem rgba(var(--bs-primary-rgb), 0.25);
 }
 
@@ -91,4 +90,12 @@
 #leaflet-map {
     height: 300px;
     border-radius: var(--bs-border-radius);
+}
+
+/* Eingabefelder immer bedienbar */
+.feature-card input {
+    -webkit-user-select: text;
+    user-select: text;
+    position: relative;
+    z-index: 1;
 }

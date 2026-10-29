@@ -1,0 +1,23 @@
+/* Bootstrap-Variablen überschreiben, statt Klassen von Hand zu stylen */
+:root {
+    --bs-primary: #0d9488;
+    --bs-primary-rgb: 13, 148, 136;
+    --bs-body-bg: #f1f5f9;
+    --bs-border-radius: 0.75rem;
+}
+
+/* Der Button übernimmt die Hauptfarbe über Bootstrap-Button-Variablen */
+.btn-primary {
+    --bs-btn-bg: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: #0f766e;
+    --bs-btn-hover-border-color: #0f766e;
+    --bs-btn-active-bg: #115e59;
+    --bs-btn-active-border-color: #115e59;
+}
+
+/* Header mit Farbverlauf in der Hauptfarbe */
+.app-header {
+    background: linear-gradient(135deg, var(--bs-primary), #115e59);
+    color: var(--bs-white);
+}

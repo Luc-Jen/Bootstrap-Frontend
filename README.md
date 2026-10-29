@@ -18,7 +18,7 @@ Jedes Feature wird per Button-Klick geladen:
 | --- | --- |
 | `index.html` | HTML-Grundgerüst, Bootstrap-Einbindung, fünf Karten mit Platzhaltern |
 | `styles.css` | Styling über Bootstrap-CSS-Variablen (`--bs-primary`, `--bs-body-bg`, ...) |
-| `app.js` | JavaScript für die Features (noch leer) |
+| `app.js` | JavaScript (jQuery) für die Features: API-Aufrufe und Rendern der Ergebnisse |
 | `wireframe.drawio` | Wireframe der Seite (mit draw.io öffnen) |
 
 ## Starten
@@ -31,4 +31,6 @@ Die Datei `index.html` im Browser öffnen oder in VS Code mit der Erweiterung "L
 - [x] Wireframe
 - [x] HTML mit Platzhaltern für alle Features
 - [x] Layout und Styling mit Bootstrap-CSS-Variablen
-- [ ] Features mit JavaScript umsetzen (Katze, Bitcoin, Wetter, Tankstellen, Karte)
+- [x] Katzenbild, Bitcoin-Preis, Wetter (Zürich), Tankstellen (Winterthur), Karte (Leaflet)
+- [x] Extras: PLZ-Suche für Tankstellen, Ortssuche für die Karte, Klick auf Tankstelle zentriert die Karte
+- [ ] Extra: Wetter-Chart mit HighCharts

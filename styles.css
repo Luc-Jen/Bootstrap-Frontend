@@ -79,3 +79,16 @@
 .app-footer {
     color: var(--bs-secondary-color);
 }
+
+/* Ergebnis-Bereich, sobald Daten geladen sind */
+.output-box.filled {
+    display: block;
+    text-align: left;
+    color: var(--bs-body-color);
+    border-style: solid;
+}
+
+#leaflet-map {
+    height: 300px;
+    border-radius: var(--bs-border-radius);
+}

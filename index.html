@@ -11,6 +11,12 @@
             rel="stylesheet"
         >
 
+        <!-- Leaflet CSS (Karte) -->
+        <link
+            href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+            rel="stylesheet"
+        >
+
         <!-- Eigenes CSS -->
         <link href="styles.css" rel="stylesheet">
     </head>
@@ -70,7 +76,11 @@
                             <div class="feature-icon mb-3">⚡</div>
                             <h2 class="card-title h5">5 nächste Strom-Tankstellen</h2>
                             <div id="charging-output" class="output-box my-3">Noch keine Tankstellen geladen</div>
-                            <button class="btn btn-primary w-100" id="charging-btn">Tankstellen laden</button>
+                            <button class="btn btn-primary w-100" id="charging-btn">Tankstellen in Winterthur laden</button>
+                            <div class="input-group mt-3">
+                                <input type="text" class="form-control" id="charging-plz" placeholder="PLZ, z. B. 8400" inputmode="numeric">
+                                <button class="btn btn-outline-primary" id="charging-plz-btn">Nach PLZ suchen</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -83,6 +93,10 @@
                             <h2 class="card-title h5">Karte</h2>
                             <div id="map-output" class="output-box my-3">Karte erscheint hier</div>
                             <button class="btn btn-primary w-100" id="map-btn">Karte anzeigen</button>
+                            <div class="input-group mt-3">
+                                <input type="text" class="form-control" id="map-place" placeholder="Ort, z. B. Bern">
+                                <button class="btn btn-outline-primary" id="map-place-btn">Ort suchen</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -96,6 +110,12 @@
 
         <!-- Bootstrap JS (inkl. Popper) -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- jQuery -->
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+        <!-- Leaflet JS (Karte) -->
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
         <!-- Eigenes JS -->
         <script src="app.js"></script>

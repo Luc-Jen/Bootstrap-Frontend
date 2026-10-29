@@ -15,15 +15,77 @@
         <link href="styles.css" rel="stylesheet">
     </head>
     <body>
-        <header>
-            <h1>Hello World</h1>
+        <header class="app-header py-5 text-center">
+            <div class="container">
+                <h1 class="display-5 fw-bold">Bootstrap Frontend</h1>
+                <p class="lead mb-0">Katzen, Bitcoin, Wetter, Strom-Tankstellen und Karte</p>
+            </div>
         </header>
 
-        <main>
-            <!-- Hier kommt der Inhalt -->
+        <main class="container py-5">
+            <!-- row = Zeile, g-4 = Abstand zwischen den Kästchen -->
+            <div class="row g-4">
+
+                <!-- Feature 1: Zufälliges Katzenbild -->
+                <div class="col-12 col-md-6 col-xl-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h2 class="card-title h5">Zufällige Katze</h2>
+                            <div id="cat-output" class="my-3">Noch kein Bild geladen</div>
+                            <button class="btn btn-primary" id="cat-btn">Bild laden</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2: Bitcoin-Preis in USD und CHF -->
+                <div class="col-12 col-md-6 col-xl-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h2 class="card-title h5">Bitcoin-Preis</h2>
+                            <div id="bitcoin-output" class="my-3">USD: – <br> CHF: –</div>
+                            <button class="btn btn-primary" id="bitcoin-btn">Preis abrufen</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 3: Aktuelles Wetter -->
+                <div class="col-12 col-md-6 col-xl-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h2 class="card-title h5">Aktuelles Wetter</h2>
+                            <div id="weather-output" class="my-3">Noch keine Wetterdaten geladen</div>
+                            <button class="btn btn-primary" id="weather-btn">Wetter laden</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 4: 5 nächste Strom-Tankstellen -->
+                <div class="col-12 col-md-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h2 class="card-title h5">5 nächste Strom-Tankstellen</h2>
+                            <div id="charging-output" class="my-3">Noch keine Tankstellen geladen</div>
+                            <button class="btn btn-primary" id="charging-btn">Tankstellen laden</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 5: Karte -->
+                <div class="col-12 col-md-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h2 class="card-title h5">Karte</h2>
+                            <div id="map-output" class="my-3">Karte erscheint hier</div>
+                            <button class="btn btn-primary" id="map-btn">Karte anzeigen</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </main>
 
-        <footer>
+        <footer class="py-4 text-center">
+            <small>Programmierkurs BBW</small>
         </footer>
 
         <!-- Bootstrap JS (inkl. Popper) -->

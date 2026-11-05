@@ -28,10 +28,16 @@
         <!-- Eigenes CSS -->
         <link href="styles.css" rel="stylesheet">
 
-        <!-- OVERKILL-Modus (nur auf dem Branch "overkill") -->
+        <!-- ADHS-Modus (nur auf dem Branch "overkill") -->
         <link href="overkill.css" rel="stylesheet">
     </head>
     <body>
+        <!-- Schalter oben rechts: normaler Stand oder ADHS-Chaos -->
+        <div class="mode-toggle" role="group" aria-label="Darstellung">
+            <button type="button" class="mode-btn is-on" data-mode="normal" aria-pressed="true">Normal</button>
+            <button type="button" class="mode-btn" data-mode="adhs" aria-pressed="false">ADHS 🤪</button>
+        </div>
+
         <!-- Fortschrittsbalken, wächst beim Scrollen -->
         <div class="scroll-progress"></div>
 
@@ -223,7 +229,7 @@
         <script src="app.js"></script>
         <script src="animations.js"></script>
 
-        <!-- OVERKILL-Modus (nur auf dem Branch "overkill") -->
+        <!-- ADHS-Modus (nur auf dem Branch "overkill") -->
         <script src="overkill.js"></script>
     </body>
 </html>

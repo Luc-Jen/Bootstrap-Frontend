@@ -1,13 +1,56 @@
-/* OVERKILL-MODUS: absichtlich viel zu viel. Rückweg: git switch main */
+/* ---------- Schalter oben rechts: Normal / ADHS (immer sichtbar) ---------- */
+.mode-toggle {
+    position: fixed;
+    top: 0.9rem;
+    right: 0.9rem;
+    z-index: 3000;
+    display: flex;
+    gap: 0.2rem;
+    padding: 0.25rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 999px;
+    background: rgba(14, 16, 15, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.mode-btn {
+    border: 0;
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    background: transparent;
+    color: var(--app-cream);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mode-btn:hover:not(.is-on):not(:disabled) {
+    background: rgba(255, 252, 225, 0.12);
+}
+
+.mode-btn.is-on {
+    background: var(--app-pink);
+    color: #0e100f;
+}
+
+.mode-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* =====================================================================
+   Alles ab hier gilt nur im ADHS-Modus (<html class="adhs">)
+   ===================================================================== */
 
 /* Regenbogen: --hue wird von GSAP endlos von 0 auf 360 animiert */
-.blob,
-.scene-svg,
-.coin-stage,
-.windmill,
-.scene-number,
-.giant,
-.scroll-progress {
+html.adhs .blob,
+html.adhs .scene-svg,
+html.adhs .coin-stage,
+html.adhs .windmill,
+html.adhs .scene-number,
+html.adhs .giant,
+html.adhs .scroll-progress {
     filter: hue-rotate(calc(var(--hue, 0) * 1deg));
 }
 
@@ -56,13 +99,26 @@
 }
 
 .band-top {
-    top: 3rem;
+    top: 3.6rem;
     transform: rotate(2deg);
 }
 
 .band-bottom {
     bottom: 3.2rem;
     transform: rotate(-3deg);
+}
+
+.band-side {
+    left: auto;
+    right: 0.6rem;
+    top: -5vh;
+    width: auto;
+    height: 110vh;
+    padding: 0 0.35rem;
+    writing-mode: vertical-rl;
+    background: linear-gradient(180deg, #6cc4ef, #88ce02, #ffb067, #ff8ad8, #6cc4ef);
+    transform: rotate(-2deg);
+    z-index: 1010;
 }
 
 .band-track {
@@ -110,15 +166,58 @@
     left: 1rem;
     bottom: 1rem;
     z-index: 2300;
-    padding: 0.4rem 1rem;
+    padding: 0.5rem 1.1rem;
     border-radius: 999px;
     background: #fffce1;
     color: #0e100f;
     font-weight: 800;
+    font-size: 1.05rem;
     pointer-events: none;
 }
 
-/* Karte schüttelt sich nach einem Klick */
+/* Störenfriede, die durchs Bild fliegen */
+.flyer {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 2150;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    pointer-events: none;
+}
+
+.flyer-emoji {
+    font-size: 4.5rem;
+    line-height: 1;
+}
+
+.flyer-bubble {
+    padding: 0.4rem 0.9rem;
+    border-radius: 1rem;
+    background: #fffce1;
+    color: #0e100f;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Benachrichtigungen unten rechts */
+.ping {
+    position: fixed;
+    right: 1rem;
+    bottom: 6.5rem;
+    z-index: 2250;
+    max-width: 18rem;
+    padding: 0.8rem 1.1rem;
+    border-radius: 1rem;
+    background: #fffce1;
+    color: #0e100f;
+    font-weight: 700;
+    box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+}
+
+/* Karte schüttelt sich nach einem Klick oder wenn sie aktiv wird */
 @keyframes shake {
     0%, 100% { transform: translate(0, 0) rotate(0); }
     10% { transform: translate(-14px, 6px) rotate(-3deg); }

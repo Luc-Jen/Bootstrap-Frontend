@@ -233,3 +233,292 @@ html.adhs .scroll-progress {
 .feature-card.shake {
     animation: shake 0.6s;
 }
+
+/* =====================================================================
+   Meme-Modus (<html class="meme">)
+   ===================================================================== */
+html.meme {
+    --bs-body-font-family: "Comic Neue", "Comic Sans MS", cursive;
+}
+
+/* Klassische Meme-Schrift: weiss mit dickem schwarzem Rand */
+html.meme .hero-title,
+html.meme .giant,
+html.meme .giant-sm,
+html.meme .card-title,
+html.meme .scene-number,
+.meme-cap,
+.meme-tail,
+.meme-sticker {
+    font-family: Impact, "Anton", "Arial Narrow", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+html.meme .hero-title,
+html.meme .giant,
+html.meme .giant-sm,
+html.meme .card-title {
+    color: #fff;
+    -webkit-text-stroke: 6px #000;
+    paint-order: stroke fill;
+}
+
+html.meme .scene-number {
+    -webkit-text-stroke: 3px var(--scene-accent);
+    opacity: 0.4;
+}
+
+html.meme .hero-kicker,
+html.meme .hero-lead {
+    color: #ffe600;
+    font-weight: 700;
+    text-shadow: 2px 2px 0 #000;
+}
+
+html.meme .feature-card {
+    border: 4px dashed var(--scene-accent);
+    border-top-width: 4px;
+}
+
+html.meme .btn {
+    font-weight: 700;
+}
+
+/* Wand aus Meme-Bildern im Hintergrund */
+.meme-wall {
+    position: fixed;
+    inset: -4%;
+    z-index: -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    grid-auto-rows: 160px;
+    gap: 6px;
+    opacity: 0.16;
+    pointer-events: none;
+}
+
+.meme-wall img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Doge-Wörter */
+.doge-word {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 4;
+    font-family: "Comic Neue", "Comic Sans MS", cursive;
+    font-weight: 700;
+    text-shadow: 2px 2px 0 #000;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.doge-click {
+    z-index: 2150;
+    font-size: 2rem;
+}
+
+/* Laufbänder im Meme-Look */
+.meme-band {
+    background: #ffe600;
+    color: #000;
+    font-family: Impact, "Anton", sans-serif;
+    letter-spacing: 0.04em;
+    border-block: 3px solid #000;
+}
+
+/* Sticker an der Karte */
+.meme-sticker {
+    position: absolute;
+    top: -1.6rem;
+    right: -1rem;
+    z-index: 3;
+    padding: 0.4rem 0.8rem;
+    border: 3px solid #000;
+    background: #ffe600;
+    color: #000;
+    text-align: center;
+    line-height: 1.05;
+    font-size: 1.3rem;
+    transform: rotate(8deg) scale(0);
+    opacity: 0;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+    pointer-events: none;
+}
+
+.feature-card.is-active + .meme-sticker {
+    transform: rotate(8deg) scale(1);
+    opacity: 1;
+}
+
+/* Meme-Popup (echtes Bild mit Beschriftung) */
+.meme-pop {
+    position: fixed;
+    z-index: 2050;
+    width: min(300px, 42vw);
+    border: 4px solid #fff;
+    box-shadow: 0 0.6rem 2rem rgba(0, 0, 0, 0.6);
+    background: #000;
+    line-height: 0;
+    pointer-events: none;
+}
+
+.meme-pop img {
+    display: block;
+    width: 100%;
+    max-height: 340px;
+    object-fit: cover;
+}
+
+/* Bildunterschriften im Meme-Stil */
+.meme-cap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    padding: 0 0.4rem;
+    text-align: center;
+    color: #fff;
+    -webkit-text-stroke: 4px #000;
+    paint-order: stroke fill;
+    font-size: clamp(1rem, 3.2vw, 1.5rem);
+    line-height: 1.05;
+    pointer-events: none;
+}
+
+.meme-cap-top {
+    top: 0.4rem;
+}
+
+.meme-cap-bottom {
+    bottom: 0.4rem;
+}
+
+html.meme .output-box {
+    position: relative;
+}
+
+.meme-tail {
+    margin-top: 0.6rem;
+    text-align: center;
+    color: #ffe600;
+    -webkit-text-stroke: 3px #000;
+    paint-order: stroke fill;
+    font-size: 1.3rem;
+}
+
+/* Sonnenbrille */
+.shades {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 2200;
+    font-size: 3.5rem;
+    line-height: 1;
+    pointer-events: none;
+}
+
+/* Meme-Gesicht an der Maus */
+.meme-cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 2500;
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+}
+
+/* Fliegende Meme-Bilder */
+.meme-flyer {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 2120;
+    width: 190px;
+    border: 4px solid #fff;
+    background: #000;
+    line-height: 0;
+    pointer-events: none;
+}
+
+.meme-flyer img {
+    display: block;
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+}
+
+/* Fake-Fehlerfenster */
+.xp {
+    position: fixed;
+    z-index: 2400;
+    width: min(18rem, 80vw);
+    background: #c0c0c0;
+    border: 2px outset #fff;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+    color: #000;
+    font: 14px/1.3 Tahoma, "Comic Neue", sans-serif;
+}
+
+.xp-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.2rem 0.3rem 0.2rem 0.5rem;
+    background: linear-gradient(90deg, #000080, #1084d0);
+    color: #fff;
+    font-weight: 700;
+}
+
+.xp-x {
+    width: 1.3rem;
+    height: 1.3rem;
+    padding: 0;
+    border: 2px outset #fff;
+    background: #c0c0c0;
+    color: #000;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.xp-body {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.8rem;
+}
+
+.xp-icon {
+    font-size: 2rem;
+}
+
+.xp-img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border: 2px inset #fff;
+}
+
+.xp-btns {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 0.8rem 0.8rem;
+}
+
+.xp-btns button {
+    min-width: 4.5rem;
+    padding: 0.15rem 0.5rem;
+    border: 2px outset #fff;
+    background: #c0c0c0;
+    color: #000;
+    cursor: pointer;
+}

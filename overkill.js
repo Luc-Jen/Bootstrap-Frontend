@@ -52,6 +52,23 @@
         { name: "Left Exit", top: "ICH: FOKUS", bottom: "LADESTATION GEFUNDEN" },
         { name: "where monkey", top: "WO BIN ICH??", bottom: "KARTE: HIER." }
     ];
+    // Eigene Reaktions-Memes (Ordner memes/). Die Texte beschreiben immer die Situation des Programmierens,
+    // nie die Personen auf den Bildern.
+    const LOCAL_MEMES = Array.from({ length: 9 }, (_, i) => ({ name: "Reaktion " + (i + 1), url: `memes/reaktion-${i + 1}.jpg`, local: true }));
+    const REACTION_CAPTIONS = [
+        ["ICH, WENN DER CODE", "BEIM ERSTEN MAL LÄUFT"],
+        ["GIT PUSH:", "REJECTED"],
+        ["ICH UM 3 UHR NACHTS", "BEIM DEBUGGEN"],
+        ["LEHRER: WER HAT DAS", "PROGRAMMIERT?"],
+        ["ES FUNKTIONIERT NICHT", "ICH HABE NICHTS GEÄNDERT"],
+        ["MEIN FOKUS", "BEI DER 5. ANIMATION"],
+        ["NUR NOCH EINE ANIMATION", "DANN GEHE ICH SCHLAFEN"],
+        ["CTRL+Z", "CTRL+Z CTRL+Z CTRL+Z"],
+        ["DER BROWSER:", "SEITE LÄDT NICHT"],
+        ["ICH: DAS LÖSE ICH SCHNELL", "DREI STUNDEN SPÄTER"],
+        ["BOOTSTRAP-KLASSEN", "ICH: WELCHE WAR DAS NOCH"],
+        ["API: 200 OK", "MEINE SEITE: LEER"]
+    ];
     const UNSAFE = /9\/11|school bus|drowning|bernie|escobar|soldier|hannibal|grave|reaper|undertaker|communist|bush|trophy/i;
 
     const rand = gsap.utils.random;
@@ -88,12 +105,14 @@
             memePromise = fetch("https://api.imgflip.com/get_memes")
                 .then((r) => r.json())
                 .then(function (json) {
-                    memeList = json.data.memes.filter((m) => !UNSAFE.test(m.name));
+                    memeList = json.data.memes.filter((m) => !UNSAFE.test(m.name)).concat(LOCAL_MEMES);
                     return memeList;
                 })
                 .catch(function () {
+                    // Ohne imgflip bleiben die eigenen Bilder aus dem Ordner memes/
                     memePromise = null;       // beim nächsten Einschalten nochmal versuchen
-                    return [];
+                    memeList = LOCAL_MEMES.slice();
+                    return memeList;
                 });
         }
         return memePromise;
@@ -493,8 +512,14 @@
         // Zu jeder Station ein passendes Meme, das als Popup erscheint
         let popTween = null;
         function showMemePopup(card, index) {
-            const spec = STATION_MEMES[index];
-            const meme = (spec && memeByName(spec.name)) || randomMeme();
+            let spec = STATION_MEMES[index];
+            let meme = spec && memeByName(spec.name);
+            // Jedes zweite Mal ein eigenes Reaktions-Meme mit einem Spruch zum Programmieren
+            if (!meme || Math.random() < 0.5) {
+                const pair = pick(REACTION_CAPTIONS);
+                meme = pick(LOCAL_MEMES);
+                spec = { top: pair[0], bottom: pair[1] };
+            }
             if (!meme) {
                 return;
             }

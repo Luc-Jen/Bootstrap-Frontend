@@ -171,20 +171,56 @@
     background: linear-gradient(90deg, #a69bb0, #e0b7dc);
 }
 
-/* ---------- Pipeline ---------- */
-.pipeline {
+/* ---------- Szenen (Grundlage) ---------- */
+.scene {
     position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 4vw;
+    overflow: hidden;           /* Elemente, die von aussen einfliegen, erzeugen keinen Scrollbalken */
 }
 
-.pipeline-svg {
+.scene-inner {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 560px);
+}
+
+/* SVG über die ganze Szene (für Pipeline und Papierflieger) */
+.scene-svg {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
     z-index: 0;
     overflow: visible;
+}
+
+/* Riesige Umriss-Zahl im Hintergrund */
+.scene-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: clamp(14rem, 36vw, 32rem);
+    font-weight: 800;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--scene-accent);
+    opacity: 0.3;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+}
+
+/* ---------- 01 Pipeline ---------- */
+.scene-pipe,
+.scene-plane {
+    min-height: 190vh;
+    align-items: flex-end;
+    padding-bottom: 7rem;
 }
 
 .pipe {
@@ -219,51 +255,125 @@
     filter: drop-shadow(0 0 18px rgba(255, 205, 252, 0.8));
 }
 
-/* ---------- Szenen ---------- */
-.scene {
-    position: relative;
-    min-height: 100vh;
+/* ---------- 02 Münze ---------- */
+.coin-stage {
+    perspective: 1100px;
+    height: 340px;
     display: flex;
     align-items: center;
-    padding: 6rem 4vw;
-    overflow: hidden;           /* Karten, die von der Seite einfliegen, erzeugen keinen Scrollbalken */
+    justify-content: center;
 }
 
-.scene:nth-of-type(odd) {
-    justify-content: flex-start;    /* Karte links, Leitung rechts */
-}
-
-.scene:nth-of-type(even) {
-    justify-content: flex-end;      /* Karte rechts, Leitung links */
-}
-
-.scene-inner {
+.coin {
     position: relative;
-    z-index: 1;
-    width: min(100%, 560px, 46vw);
+    width: 250px;
+    height: 250px;
+    transform-style: preserve-3d;
 }
 
-/* Riesige Umriss-Zahl im Hintergrund jeder Szene */
-.scene-number {
+.coin-layer {
     position: absolute;
-    top: 50%;
-    font-size: clamp(14rem, 36vw, 32rem);
+    inset: 0;
+    border-radius: 50%;
+    background: #c8921a;
+}
+
+.coin-face {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8rem;
     font-weight: 800;
+    color: #8a5a00;
+    background: radial-gradient(circle at 30% 28%, #fff3b0, #f7b731 55%, #b8860b);
+    box-shadow: inset 0 0 0 10px #e6a919;
+}
+
+/* ---------- 03 Windmühle ---------- */
+.windmill {
+    display: block;
+    width: min(100%, 380px);
+    margin: 0 auto;
+    overflow: visible;
+}
+
+.windmill .tower {
+    fill: #2a302d;
+}
+
+.windmill .blade {
+    fill: var(--scene-accent);
+}
+
+.windmill .hub {
+    fill: var(--app-cream);
+}
+
+.windmill .cloud ellipse {
+    fill: rgba(255, 252, 225, 0.16);
+}
+
+/* ---------- 04 Horizontaler Scroll ---------- */
+.scene-hscroll {
+    display: block;
+    padding: 0;
+}
+
+.hscroll-track {
+    display: flex;
+    width: 300vw;
+    height: 100vh;
+}
+
+.hpanel {
+    flex: 0 0 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5vw;
+    text-align: center;
+}
+
+.giant {
+    font-size: clamp(4rem, 15vw, 13rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--scene-accent);
+}
+
+.giant-sm {
+    max-width: 32rem;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.giant-arrow {
+    font-size: 6rem;
     line-height: 1;
-    color: transparent;
-    -webkit-text-stroke: 2px var(--scene-accent);
-    opacity: 0.35;
-    pointer-events: none;
-    user-select: none;
-    z-index: 0;
+    color: var(--scene-accent);
+    margin: 0;
 }
 
-.scene:nth-of-type(odd) .scene-number {
-    left: 80%;
+.hpanel-2 .feature-card {
+    max-height: 90vh;
+    overflow-y: auto;
 }
 
-.scene:nth-of-type(even) .scene-number {
-    left: 20%;
+/* ---------- 05 Papierflieger ---------- */
+.plane-trail {
+    fill: none;
+    stroke: var(--scene-accent);
+    stroke-opacity: 0.7;
+    stroke-width: 3px;
+    stroke-linecap: round;
+}
+
+#plane {
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
 }
 
 /* ---------- Karten ---------- */
@@ -342,17 +452,19 @@
     color: var(--bs-secondary-color);
 }
 
-/* ---------- Handy: Leitung links, Karten daneben ---------- */
-@media (max-width: 767.98px) {
+/* ---------- Handy ---------- */
+@media (max-width: 991.98px) {
     .scene {
-        padding: 4rem 1rem 4rem 5.5rem;
-        justify-content: flex-start !important;
+        padding: 4rem 1.25rem;
     }
 
-    .scene-number,
-    .scene:nth-of-type(odd) .scene-number,
-    .scene:nth-of-type(even) .scene-number {
-        left: 60%;
+    .scene-coin,
+    .scene-wind {
+        min-height: auto;
+    }
+
+    .coin-stage {
+        height: 300px;
     }
 
     .pipe-base,

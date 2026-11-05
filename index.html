@@ -47,29 +47,26 @@
             </div>
         </header>
 
-        <main class="pipeline" id="pipeline">
-            <!-- Die Leitung wird per JavaScript auf die Szenen angepasst (animations.js) -->
-            <svg class="pipeline-svg" id="pipeline-svg" aria-hidden="true">
-                <defs>
-                    <radialGradient id="ball-gradient" cx="35%" cy="30%" r="75%">
-                        <stop offset="0" stop-color="#ffffff"/>
-                        <stop offset="0.35" stop-color="#ffcdfc"/>
-                        <stop offset="1" stop-color="#8fa6ff"/>
-                    </radialGradient>
-                </defs>
-                <path id="pipe-base" class="pipe pipe-base"/>
-                <path id="pipe-path" class="pipe pipe-outer"/>
-                <path id="pipe-mid" class="pipe pipe-mid"/>
-                <path id="pipe-core" class="pipe pipe-core"/>
-                <g id="pipe-ball">
-                    <circle r="30" fill="url(#ball-gradient)"/>
-                </g>
-            </svg>
+        <main>
 
-            <!-- Szene 01: Katze -->
-            <section class="scene" data-bg="#120f17" style="--scene-accent: #c4a1ff;">
+            <!-- 01 Katze: Kugel rollt durch die Röhre in die Karte (Pipeline) -->
+            <section class="scene scene-pipe" data-bg="#120f17" style="--scene-accent: #c4a1ff;">
+                <svg class="scene-svg" id="pipe-svg" aria-hidden="true">
+                    <defs>
+                        <radialGradient id="ball-gradient" cx="35%" cy="30%" r="75%">
+                            <stop offset="0" stop-color="#ffffff"/>
+                            <stop offset="0.35" stop-color="#ffcdfc"/>
+                            <stop offset="1" stop-color="#8fa6ff"/>
+                        </radialGradient>
+                    </defs>
+                    <path id="pipe-base" class="pipe pipe-base"/>
+                    <path id="pipe-path" class="pipe pipe-outer"/>
+                    <path id="pipe-mid" class="pipe pipe-mid"/>
+                    <path id="pipe-core" class="pipe pipe-core"/>
+                    <g id="pipe-ball"><circle r="30" fill="url(#ball-gradient)"/></g>
+                </svg>
                 <div class="scene-number" aria-hidden="true">01</div>
-                <div class="container scene-inner">
+                <div class="scene-inner">
                     <div class="card feature-card">
                         <div class="card-body">
                             <div class="feature-icon mb-3">🐱</div>
@@ -81,11 +78,17 @@
                 </div>
             </section>
 
-            <!-- Szene 02: Bitcoin -->
-            <section class="scene" data-bg="#17120d" style="--scene-accent: #ffb067;">
+            <!-- 02 Bitcoin: 3D-Münze dreht sich (gepinnt) -->
+            <section class="scene scene-coin" data-bg="#17120d" style="--scene-accent: #ffb067;">
                 <div class="scene-number" aria-hidden="true">02</div>
-                <div class="container scene-inner">
-                    <div class="card feature-card">
+                <div class="container">
+                    <div class="row align-items-center g-5">
+                        <div class="col-lg-6">
+                            <div class="coin-stage"><div class="coin" id="coin"></div></div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="scene-inner">
+                                <div class="card feature-card">
                         <div class="card-body">
                             <div class="feature-icon mb-3">₿</div>
                             <h2 class="card-title h5">Bitcoin-Preis</h2>
@@ -93,14 +96,34 @@
                             <button class="btn btn-primary w-100" id="bitcoin-btn">Preis abrufen</button>
                         </div>
                     </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
 
-            <!-- Szene 03: Wetter -->
-            <section class="scene" data-bg="#0c1517" style="--scene-accent: #6cc4ef;">
+            <!-- 03 Wetter: Windmühle dreht sich, Wolken ziehen (gepinnt) -->
+            <section class="scene scene-wind" data-bg="#0c1517" style="--scene-accent: #6cc4ef;">
                 <div class="scene-number" aria-hidden="true">03</div>
-                <div class="container scene-inner">
-                    <div class="card feature-card">
+                <div class="container">
+                    <div class="row align-items-center g-5">
+                        <div class="col-lg-6">
+                            <svg class="windmill" viewBox="0 0 400 500" aria-hidden="true">
+                                <g class="cloud"><ellipse cx="60" cy="80" rx="60" ry="24"/><ellipse cx="100" cy="64" rx="40" ry="26"/><ellipse cx="30" cy="70" rx="30" ry="18"/></g>
+                                <g class="cloud cloud-2"><ellipse cx="300" cy="150" rx="50" ry="20"/><ellipse cx="330" cy="136" rx="34" ry="22"/></g>
+                                <polygon class="tower" points="186,210 214,210 232,490 168,490"/>
+                                <g id="blades">
+                                    <path class="blade" d="M200 200 L184 40 L216 40 Z"/>
+                                    <path class="blade" d="M200 200 L184 40 L216 40 Z" transform="rotate(90 200 200)"/>
+                                    <path class="blade" d="M200 200 L184 40 L216 40 Z" transform="rotate(180 200 200)"/>
+                                    <path class="blade" d="M200 200 L184 40 L216 40 Z" transform="rotate(270 200 200)"/>
+                                </g>
+                                <circle class="hub" cx="200" cy="200" r="16"/>
+                            </svg>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="scene-inner">
+                                <div class="card feature-card">
                         <div class="card-body">
                             <div class="feature-icon mb-3">🌤️</div>
                             <h2 class="card-title h5">Aktuelles Wetter</h2>
@@ -108,14 +131,21 @@
                             <button class="btn btn-primary w-100" id="weather-btn">Wetter laden</button>
                         </div>
                     </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
 
-            <!-- Szene 04: Tankstellen -->
-            <section class="scene" data-bg="#0e150c" style="--scene-accent: #88ce02;">
-                <div class="scene-number" aria-hidden="true">04</div>
-                <div class="container scene-inner">
-                    <div class="card feature-card">
+            <!-- 04 Tankstellen: horizontaler Scroll durch drei Panels (gepinnt) -->
+            <section class="scene scene-hscroll" data-bg="#0e150c" style="--scene-accent: #88ce02;">
+                <div class="hscroll-track">
+                    <div class="hpanel hpanel-1">
+                        <h2 class="giant">Strom<br>Tank&shy;stellen</h2>
+                    </div>
+                    <div class="hpanel hpanel-2">
+                        <div class="scene-inner">
+                            <div class="card feature-card">
                         <div class="card-body">
                             <div class="feature-icon mb-3">⚡</div>
                             <h2 class="card-title h5">5 nächste Strom-Tankstellen</h2>
@@ -127,13 +157,29 @@
                             </form>
                         </div>
                     </div>
+                        </div>
+                    </div>
+                    <div class="hpanel hpanel-3">
+                        <p class="giant-sm reveal">Klick auf eine Station und die Karte zeigt sie dir.</p>
+                        <p class="giant-arrow reveal" aria-hidden="true">&darr;</p>
+                    </div>
                 </div>
             </section>
 
-            <!-- Szene 05: Karte -->
-            <section class="scene" data-bg="#170d14" style="--scene-accent: #ff8ad8;">
+            <!-- 05 Karte: Papierflieger fliegt eine Schleife und landet bei der Karte -->
+            <section class="scene scene-plane" data-bg="#170d14" style="--scene-accent: #ff8ad8;">
+                <svg class="scene-svg" id="plane-svg" aria-hidden="true">
+                    <path id="plane-trail" class="plane-trail"/>
+                    <g id="plane">
+                        <g transform="scale(1.9)">
+                            <polygon points="-34,-16 36,0 -16,0" fill="#fffce1"/>
+                            <polygon points="-34,16 36,0 -16,0" fill="#9fb3ff"/>
+                            <polygon points="-34,-16 -16,0 -34,16 -26,0" fill="#ff8ad8"/>
+                        </g>
+                    </g>
+                </svg>
                 <div class="scene-number" aria-hidden="true">05</div>
-                <div class="container scene-inner">
+                <div class="scene-inner">
                     <div class="card feature-card">
                         <div class="card-body">
                             <div class="feature-icon mb-3">🗺️</div>
@@ -148,6 +194,7 @@
                     </div>
                 </div>
             </section>
+
         </main>
 
         <footer class="app-footer py-5 text-center">

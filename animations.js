@@ -5,20 +5,19 @@ if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
     gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, SplitText);
 
     // =====================================================================
-    // 1) HERO
+    // HERO
     // =====================================================================
 
     // Titel: Zeichen fahren nacheinander von unten ein (SplitText + stagger)
     const split = SplitText.create(".hero-title", { type: "lines,chars", mask: "lines" });
-    const intro = gsap.timeline({ defaults: { ease: "power4.out" } });
-    intro
+    gsap.timeline({ defaults: { ease: "power4.out" } })
         .from(".hero-kicker", { y: 20, opacity: 0, duration: 0.8 })
         .from(split.chars, { yPercent: 120, duration: 1.1, stagger: 0.04 }, "-=0.5")
         .from(".hero-lead, .scroll-hint", { y: 30, opacity: 0, duration: 0.9, stagger: 0.15 }, "-=0.6")
         .from(".blob", { scale: 0, rotation: -90, duration: 1.2, stagger: 0.12, ease: "back.out(1.6)" }, 0);
 
-    // Die Formen schweben endlos auf und ab (yoyo + repeat: -1)
     gsap.utils.toArray(".blob").forEach(function (blob, i) {
+        // Die Formen schweben endlos auf und ab (yoyo + repeat: -1)
         gsap.to(blob, {
             y: gsap.utils.random(-30, 30),
             x: gsap.utils.random(-25, 25),
@@ -29,8 +28,7 @@ if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
             repeat: -1,
             delay: i * 0.2
         });
-
-        // Beim Scrollen wandern sie mit unterschiedlicher Geschwindigkeit nach oben (Parallax)
+        // Beim Scrollen wandern sie unterschiedlich schnell nach oben (Parallax)
         gsap.to(blob, {
             yPercent: -120 * Number(blob.dataset.speed),
             ease: "none",
@@ -55,174 +53,257 @@ if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
     });
 
     // =====================================================================
-    // 2) PIPELINE: Eine Kugel rollt beim Scrollen durch eine Leitung
+    // HILFSFUNKTIONEN
     // =====================================================================
-    const pipeline = document.getElementById("pipeline");
-    const svg = document.getElementById("pipeline-svg");
-    const pipePath = document.getElementById("pipe-path");        // der Pfad, dem die Kugel folgt
-    const pipeLayers = ["pipe-base", "pipe-path", "pipe-mid", "pipe-core"].map((id) => document.getElementById(id));
-    const fillLayers = ["pipe-path", "pipe-mid", "pipe-core"].map((id) => document.getElementById(id));
-    const ball = document.getElementById("pipe-ball");
     const scenes = gsap.utils.toArray(".scene");
-    let pipeTimeline = null;
+    const sceneCards = scenes.map((s) => s.querySelector(".feature-card"));
 
-    // Pfad aus den Positionen der Szenen berechnen:
-    // senkrecht neben den Karten, zwischen den Szenen wechselt die Leitung die Seite.
-    function buildPath() {
-        const W = pipeline.clientWidth;
-        const H = pipeline.clientHeight;
-        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    // Karte leuchtet, sobald eine Animation weit genug fortgeschritten ist
+    function glow(card, from) {
+        return (self) => card.classList.toggle("is-active", self.progress >= from);
+    }
 
-        // Handy: gerade Leitung am linken Rand
-        if (window.innerWidth < 768) {
-            return `M 36 0 V ${H}`;
+    // Weicher Pfad durch eine Liste von Punkten (Catmull-Rom -> kubische Kurven)
+    function smoothPath(p) {
+        let d = `M ${p[0].x} ${p[0].y}`;
+        for (let i = 0; i < p.length - 1; i++) {
+            const p0 = p[i - 1] || p[i];
+            const p1 = p[i];
+            const p2 = p[i + 1];
+            const p3 = p[i + 2] || p2;
+            d += ` C ${p1.x + (p2.x - p0.x) / 6} ${p1.y + (p2.y - p0.y) / 6},`
+               + ` ${p2.x - (p3.x - p1.x) / 6} ${p2.y - (p3.y - p1.y) / 6}, ${p2.x} ${p2.y}`;
         }
-
-        const xRight = W * 0.8;
-        const xLeft = W * 0.2;
-        const R = Math.min(60, (xRight - xLeft) / 4);   // Radius der Kurven
-
-        // Grenzen zwischen den Szenen (Mitte der Lücke)
-        const borders = scenes.slice(0, -1).map((s) => s.offsetTop + s.offsetHeight);
-
-        let d = `M ${xRight} 0`;
-        let onRight = true;
-        borders.forEach(function (y) {
-            const from = onRight ? xRight : xLeft;
-            const to = onRight ? xLeft : xRight;
-            const dir = onRight ? -1 : 1;       // -1 = nach links, 1 = nach rechts
-            const sweep1 = onRight ? 1 : 0;     // erste Kurve: runter -> seitwärts
-            const sweep2 = onRight ? 0 : 1;     // zweite Kurve: seitwärts -> runter
-            d += ` V ${y - R}`
-               + ` A ${R} ${R} 0 0 ${sweep1} ${from + dir * R} ${y}`
-               + ` H ${to - dir * R}`
-               + ` A ${R} ${R} 0 0 ${sweep2} ${to} ${y + R}`;
-            onRight = !onRight;
-        });
-        d += ` V ${H}`;
         return d;
     }
 
-    function buildPipeline() {
-        if (pipeTimeline) {
-            pipeTimeline.scrollTrigger.kill();
-            pipeTimeline.kill();
-        }
-
-        const d = buildPath();
-        pipeLayers.forEach((p) => p.setAttribute("d", d));
-
-        // Die farbige Röhre wird "gezeichnet": Strichmuster so lang wie der Pfad, dann verschieben
-        const length = pipePath.getTotalLength();
-        fillLayers.forEach(function (p) {
-            p.style.strokeDasharray = `${length} ${length}`;
-        });
-
-        pipeTimeline = gsap.timeline({
-            scrollTrigger: {
-                trigger: pipeline,
-                start: "top 60%",
-                end: "bottom 60%",
-                scrub: 0.6
-            }
-        });
-
-        // Die Kugel folgt dem Pfad (MotionPath) ...
-        pipeTimeline.to(ball, {
-            motionPath: { path: pipePath, align: pipePath, alignOrigin: [0.5, 0.5] },
-            ease: "none",
-            immediateRender: true   // Kugel sitzt sofort am Anfang der Leitung
-        }, 0);
-
-        // ... und die Röhre füllt sich im gleichen Tempo
-        pipeTimeline.fromTo(fillLayers,
-            { strokeDashoffset: length },
-            { strokeDashoffset: 0, ease: "none" },
-            0
-        );
+    // Eine Linie "zeichnen": Strichmuster so lang wie der Pfad, dann den Versatz animieren
+    function prepareDraw(paths) {
+        const length = paths[0].getTotalLength();
+        paths.forEach((p) => { p.style.strokeDasharray = `${length} ${length}`; });
+        return length;
     }
 
-    buildPipeline();
-
-    // Wenn sich die Höhe ändert (Fenstergrösse, geladene Ergebnisse), die Leitung neu berechnen
-    let resizeTimer;
-    new ResizeObserver(function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(function () {
-            buildPipeline();
-            ScrollTrigger.refresh();
-        }, 150);
-    }).observe(pipeline);
-
     // =====================================================================
-    // 3) SZENEN: jede Station bekommt ihren eigenen Auftritt
+    // 01 KATZE: Kugel rollt durch die Röhre in die Karte (MotionPath)
     // =====================================================================
-    // Alle Eintritte sind ans Scrollen gekoppelt (scrub). "tl" ist die Timeline der Szene.
-    const entrances = [
-        // 01 Katze: Karte klappt wie eine Klappe nach vorne (3D)
-        function (tl, card) {
-            tl.from(card, {
-                rotationX: -100, transformPerspective: 900, transformOrigin: "50% 100%",
-                scale: 0.6, y: 120, opacity: 0, ease: "power3.out"
-            });
-        },
-        // 02 Bitcoin: Karte schiesst schräg von rechts herein, das Icon dreht sich
-        function (tl, card) {
-            tl.from(card, { x: "100vw", skewX: -40, rotation: 12, opacity: 0, ease: "power3.out" })
-              .from(card.querySelector(".feature-icon"), { rotation: 720, scale: 0, ease: "back.out(2)" }, 0.3);
-        },
-        // 03 Wetter: Inhalt öffnet sich wie ein Kreis, die Karte zoomt heran
-        function (tl, card) {
-            tl.from(card, { scale: 1.5, rotation: 8, opacity: 0, ease: "power2.out" })
-              .from(card.querySelector(".card-body"), { clipPath: "circle(0% at 50% 50%)", ease: "none" }, 0);
-        },
-        // 04 Tankstellen: Karte schwingt wie eine Tür auf
-        function (tl, card) {
-            tl.from(card, {
-                rotationY: 95, transformPerspective: 1000, transformOrigin: "0% 50%",
-                x: 150, opacity: 0, ease: "power3.out"
-            });
-        },
-        // 05 Karte: Unschärfe löst sich auf, Inhalt wird von links nach rechts aufgedeckt
-        function (tl, card) {
-            tl.from(card, { opacity: 0, filter: "blur(30px)", ease: "power1.out" })
-              .from(card.querySelector(".card-body"), { clipPath: "inset(0 100% 0 0)", ease: "none" }, 0);
+    const pipeScene = scenes[0];
+    const pipeCard = pipeScene.querySelector(".scene-inner");
+    const pipePath = document.getElementById("pipe-path");
+    const pipeLayers = ["pipe-base", "pipe-path", "pipe-mid", "pipe-core"].map((id) => document.getElementById(id));
+    const pipeFill = ["pipe-path", "pipe-mid", "pipe-core"].map((id) => document.getElementById(id));
+    const pipeBall = document.getElementById("pipe-ball");
+    let pipeTl = null;
+
+    function buildPipe() {
+        if (pipeTl) {
+            pipeTl.scrollTrigger.kill();
+            pipeTl.kill();
         }
-    ];
+        const W = pipeScene.clientWidth;
+        const H = pipeScene.clientHeight;
+        document.getElementById("pipe-svg").setAttribute("viewBox", `0 0 ${W} ${H}`);
 
-    scenes.forEach(function (scene, i) {
-        const card = scene.querySelector(".feature-card");
-        const number = scene.querySelector(".scene-number");
+        // Ziel: Oberkante der Karte, in der Mitte der Szene
+        const cardTop = pipeCard.offsetTop;
+        const xStart = W < 768 ? W - 50 : W * 0.82;
+        const xEnd = pipeCard.offsetLeft + pipeCard.offsetWidth / 2;
+        const bendY = cardTop * 0.4;
+        const R = Math.min(60, (xStart - xEnd) / 2, bendY / 2, (cardTop - bendY) / 2);
 
-        // Eintritts-Animation der Szene (siehe Liste oben)
-        const tl = gsap.timeline({
-            scrollTrigger: { trigger: scene, start: "top 70%", end: "top 10%", scrub: 1 }
-        });
-        entrances[i](tl, card);
+        // senkrecht runter, Kurve nach links, waagrecht, Kurve nach unten, senkrecht in die Karte
+        const d = `M ${xStart} 0 V ${bendY - R}`
+            + ` A ${R} ${R} 0 0 1 ${xStart - R} ${bendY}`
+            + ` H ${xEnd + R}`
+            + ` A ${R} ${R} 0 0 0 ${xEnd} ${bendY + R}`
+            + ` V ${cardTop + 10}`;
+        pipeLayers.forEach((p) => p.setAttribute("d", d));
+        const length = prepareDraw(pipeFill);
 
-        // Danach erscheinen die Inhalte der Karte nacheinander (stagger)
-        tl.from(card.querySelectorAll(".feature-icon, .card-title, .btn, form"), {
-            y: 40, opacity: 0, stagger: 0.15
-        }, ">-0.3");
-
-        // Die riesige Zahl bewegt sich langsamer und dreht sich (Parallax)
-        gsap.set(number, { xPercent: -50 });
-        gsap.fromTo(number,
-            { yPercent: -20, rotation: -8 },
-            {
-                yPercent: -80, rotation: 8, ease: "none",
-                scrollTrigger: { trigger: scene, start: "top bottom", end: "bottom top", scrub: true }
+        pipeTl = gsap.timeline({
+            scrollTrigger: {
+                trigger: pipeScene,
+                start: "top 70%",
+                end: `top+=${cardTop} 60%`,   // fertig, wenn die Kugel an der Karte ankommt
+                scrub: 0.6,
+                onUpdate: glow(sceneCards[0], 0.97)
             }
-        );
-
-        // Aktive Station: Die Karte leuchtet in ihrer Farbe
-        ScrollTrigger.create({
-            trigger: scene,
-            start: "top 55%",
-            end: "bottom 55%",
-            onToggle: (self) => card.classList.toggle("is-active", self.isActive)
         });
+        // Die Kugel folgt dem Pfad ...
+        pipeTl.to(pipeBall, {
+            motionPath: { path: pipePath, align: pipePath, alignOrigin: [0.5, 0.5] },
+            ease: "none",
+            immediateRender: true
+        }, 0);
+        // ... und die Röhre füllt sich im gleichen Tempo
+        pipeTl.fromTo(pipeFill, { strokeDashoffset: length }, { strokeDashoffset: 0, ease: "none" }, 0);
+    }
+    buildPipe();
 
+    // =====================================================================
+    // 02 BITCOIN: 3D-Münze dreht sich (Pin + 3D-Rotation)
+    // =====================================================================
+    // Die Münze besteht aus vielen gestapelten Scheiben: das ergibt Dicke
+    const coin = document.getElementById("coin");
+    const LAYERS = 14;
+    for (let i = 0; i < LAYERS; i++) {
+        const layer = document.createElement("div");
+        layer.className = "coin-layer";
+        const z = (i - (LAYERS - 1) / 2) * 3;
+        if (i === 0 || i === LAYERS - 1) {
+            layer.classList.add("coin-face");
+            layer.textContent = "₿";
+        }
+        // Die Rückseite wird gedreht, damit die Schrift von hinten richtig herum steht
+        layer.style.transform = `translateZ(${z}px)` + (i === 0 ? " rotateY(180deg)" : "");
+        coin.appendChild(layer);
+    }
+
+    // =====================================================================
+    // Pin-Szenen (02 und 03) per matchMedia:
+    // Auf dem Desktop bleibt die Szene stehen (pin), auf dem Handy läuft sie normal mit.
+    // =====================================================================
+    const mm = gsap.matchMedia();
+    mm.add({ desktop: "(min-width: 992px)", mobile: "(max-width: 991.98px)" }, function (context) {
+        const desktop = context.conditions.desktop;
+
+        // ScrollTrigger-Einstellungen: gepinnt oder normal
+        function trigger(scene, card, glowFrom) {
+            return desktop
+                ? { trigger: scene, start: "top top", end: "+=160%", pin: true, scrub: 1, onUpdate: glow(card, glowFrom) }
+                : { trigger: scene, start: "top 75%", end: "bottom 50%", scrub: 1, onUpdate: glow(card, glowFrom) };
+        }
+
+        // ---- 02: Münze dreht sich viermal, wird grösser, Karte kommt dazu ----
+        const coinScene = scenes[1];
+        const coinCard = sceneCards[1];
+        gsap.timeline({ scrollTrigger: trigger(coinScene, coinCard, 0.45) })
+            .fromTo(coin, { rotationY: 0, rotationX: 15, scale: 0.4 },
+                          { rotationY: 1440, rotationX: -10, scale: 1, ease: "none", duration: 3 }, 0)
+            .from(coinCard, { x: desktop ? 160 : 0, y: desktop ? 0 : 60, opacity: 0, ease: "power3.out", duration: 1 }, 0.8)
+            .from(coinCard.querySelectorAll(".feature-icon, .card-title, .btn"),
+                  { y: 30, opacity: 0, stagger: 0.2, duration: 0.6 }, 1.3);
+
+        // ---- 03: Windmühle dreht sich, Wolken ziehen vorbei ----
+        const windScene = scenes[2];
+        const windCard = sceneCards[2];
+        gsap.timeline({ scrollTrigger: trigger(windScene, windCard, 0.45) })
+            .to("#blades", { rotation: 1440, svgOrigin: "200 200", ease: "none", duration: 3 }, 0)
+            .fromTo(".cloud", { x: -120 }, { x: 160, ease: "none", duration: 3, stagger: 0.4 }, 0)
+            .from(".windmill .tower", { scaleY: 0, transformOrigin: "50% 100%", duration: 0.8, ease: "power3.out" }, 0)
+            .from(windCard, { x: desktop ? 160 : 0, y: desktop ? 0 : 60, opacity: 0, ease: "power3.out", duration: 1 }, 0.8)
+            .from(windCard.querySelectorAll(".feature-icon, .card-title, .btn"),
+                  { y: 30, opacity: 0, stagger: 0.2, duration: 0.6 }, 1.3);
+    });
+
+    // =====================================================================
+    // 04 TANKSTELLEN: horizontaler Scroll (Pin + x-Verschiebung)
+    // =====================================================================
+    const hScene = scenes[3];
+    const track = hScene.querySelector(".hscroll-track");
+    const hScroll = gsap.to(track, {
+        x: () => -(track.scrollWidth - window.innerWidth),   // so weit nach links wie der Track breiter ist
+        ease: "none",
+        scrollTrigger: {
+            trigger: hScene,
+            start: "top top",
+            end: () => "+=" + (track.scrollWidth - window.innerWidth),
+            pin: true,
+            scrub: 1,
+            invalidateOnRefresh: true,
+            onUpdate: glow(sceneCards[3], 0.35)
+        }
+    });
+
+    // Der riesige Titel bewegt sich langsamer als das Panel (Parallax innerhalb der horizontalen Bewegung)
+    gsap.to(".giant", {
+        x: 300,
+        ease: "none",
+        scrollTrigger: {
+            trigger: ".hpanel-1",
+            containerAnimation: hScroll,   // misst die Position innerhalb der horizontalen Animation
+            start: "left left",
+            end: "right left",
+            scrub: true
+        }
+    });
+
+    // Text im dritten Panel erscheint, sobald das Panel ins Bild kommt
+    gsap.from(".hpanel-3 .reveal", {
+        y: 80,
+        opacity: 0,
+        stagger: 0.2,
+        duration: 0.8,
+        ease: "power3.out",
+        scrollTrigger: {
+            trigger: ".hpanel-3",
+            containerAnimation: hScroll,
+            start: "left 70%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+    // =====================================================================
+    // 05 KARTE: Papierflieger fliegt eine Schleife und landet bei der Karte
+    // =====================================================================
+    const planeScene = scenes[4];
+    const planeCard = planeScene.querySelector(".scene-inner");
+    const planeEl = document.getElementById("plane");
+    const planePath = document.getElementById("plane-trail");
+    let planeTl = null;
+
+    function buildPlane() {
+        if (planeTl) {
+            planeTl.scrollTrigger.kill();
+            planeTl.kill();
+        }
+        const W = planeScene.clientWidth;
+        const cardTop = planeCard.offsetTop;
+        document.getElementById("plane-svg").setAttribute("viewBox", `0 0 ${W} ${planeScene.clientHeight}`);
+
+        // Punkte der Flugbahn (als Anteil von Breite und Höhe bis zur Karte): Anflug, Schleife, Landung
+        const pts = [
+            [-0.06, 0.04], [0.20, 0.02], [0.50, 0.08], [0.78, 0.16],      // von links oben nach rechts
+            [0.92, 0.26], [0.84, 0.36], [0.70, 0.32], [0.72, 0.22],       // Schleife
+            [0.55, 0.30], [0.30, 0.42], [0.14, 0.58], [0.30, 0.72],       // zurück nach links
+            [0.50, 0.86], [0.50, 0.97]                                    // Landeanflug auf die Karte
+        ].map(([fx, fy]) => ({ x: fx * W, y: fy * cardTop }));
+
+        planePath.setAttribute("d", smoothPath(pts));
+        const length = prepareDraw([planePath]);
+
+        planeTl = gsap.timeline({
+            scrollTrigger: {
+                trigger: planeScene,
+                start: "top 70%",
+                end: `top+=${cardTop} 60%`,
+                scrub: 0.8,
+                onUpdate: glow(sceneCards[4], 0.97)
+            }
+        });
+        // Der Flieger folgt dem Pfad und dreht sich in Flugrichtung (autoRotate)
+        planeTl.to(planeEl, {
+            motionPath: { path: planePath, align: planePath, alignOrigin: [0.5, 0.5], autoRotate: true },
+            ease: "none",
+            immediateRender: true
+        }, 0);
+        // Die Spur hinter dem Flieger wird gezeichnet
+        planeTl.fromTo(planePath, { strokeDashoffset: length }, { strokeDashoffset: 0, ease: "none" }, 0);
+    }
+    buildPlane();
+
+    // Karten der Szenen 01 und 05 kommen von unten
+    [sceneCards[0], sceneCards[4]].forEach(function (card) {
+        gsap.from(card, {
+            y: 80, opacity: 0, ease: "power3.out",
+            scrollTrigger: { trigger: card, start: "top 95%", end: "top 70%", scrub: 1 }
+        });
+    });
+
+    // =====================================================================
+    // FÜR ALLE SZENEN: Hintergrundfarbe und Hintergrundzahl
+    // =====================================================================
+    scenes.forEach(function (scene) {
         // Der Seitenhintergrund wechselt zur Farbe der aktuellen Szene
         ScrollTrigger.create({
             trigger: scene,
@@ -234,6 +315,19 @@ if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
                 }
             }
         });
+
+        // Die riesige Zahl bewegt sich langsamer und dreht sich (Parallax)
+        const number = scene.querySelector(".scene-number");
+        if (number) {
+            gsap.set(number, { xPercent: -50 });
+            gsap.fromTo(number,
+                { yPercent: -20, rotation: -8 },
+                {
+                    yPercent: -80, rotation: 8, ease: "none",
+                    scrollTrigger: { trigger: scene, start: "top bottom", end: "bottom top", scrub: true }
+                }
+            );
+        }
     });
 
     // Zurück oben im Header: Hintergrund wieder auf das Standard-Dunkel
@@ -247,4 +341,20 @@ if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
             }
         }
     });
+
+    // Wenn sich die Grösse ändert (Fenster, geladene Ergebnisse), Pfade neu berechnen
+    let resizeTimer;
+    const observer = new ResizeObserver(function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+            buildPipe();
+            buildPlane();
+            ScrollTrigger.refresh();
+        }, 200);
+    });
+    observer.observe(pipeScene);
+    observer.observe(planeScene);
+
+    // Nach dem vollständigen Laden (Schriften, Bilder) alle Positionen neu messen
+    window.addEventListener("load", () => ScrollTrigger.refresh());
 }

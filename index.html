@@ -33,13 +33,12 @@
             </div>
         </header>
 
-        <main class="container py-5 main-pull">
-            <!-- row = Zeile, g-4 = Abstand zwischen den Kästchen -->
-            <div class="row g-4">
-
-                <!-- Feature 1: Zufälliges Katzenbild -->
-                <div class="col-12 col-md-6 col-xl-4">
-                    <div class="card feature-card h-100">
+        <main>
+            <!-- Szene 01: Katze -->
+            <section class="scene" data-bg="#f5f3ff" style="--scene-accent: #7c3aed;">
+                <div class="scene-number" aria-hidden="true">01</div>
+                <div class="container scene-inner">
+                    <div class="card feature-card">
                         <div class="card-body">
                             <div class="feature-icon mb-3">🐱</div>
                             <h2 class="card-title h5">Zufällige Katze</h2>
@@ -48,10 +47,13 @@
                         </div>
                     </div>
                 </div>
+            </section>
 
-                <!-- Feature 2: Bitcoin-Preis in USD und CHF -->
-                <div class="col-12 col-md-6 col-xl-4">
-                    <div class="card feature-card h-100">
+            <!-- Szene 02: Bitcoin -->
+            <section class="scene" data-bg="#fff7ed" style="--scene-accent: #f97316;">
+                <div class="scene-number" aria-hidden="true">02</div>
+                <div class="container scene-inner">
+                    <div class="card feature-card">
                         <div class="card-body">
                             <div class="feature-icon mb-3">₿</div>
                             <h2 class="card-title h5">Bitcoin-Preis</h2>
@@ -60,10 +62,13 @@
                         </div>
                     </div>
                 </div>
+            </section>
 
-                <!-- Feature 3: Aktuelles Wetter -->
-                <div class="col-12 col-md-6 col-xl-4">
-                    <div class="card feature-card h-100">
+            <!-- Szene 03: Wetter -->
+            <section class="scene" data-bg="#ecfeff" style="--scene-accent: #0891b2;">
+                <div class="scene-number" aria-hidden="true">03</div>
+                <div class="container scene-inner">
+                    <div class="card feature-card">
                         <div class="card-body">
                             <div class="feature-icon mb-3">🌤️</div>
                             <h2 class="card-title h5">Aktuelles Wetter</h2>
@@ -72,10 +77,13 @@
                         </div>
                     </div>
                 </div>
+            </section>
 
-                <!-- Feature 4: 5 nächste Strom-Tankstellen -->
-                <div class="col-12 col-md-6">
-                    <div class="card feature-card h-100">
+            <!-- Szene 04: Tankstellen -->
+            <section class="scene" data-bg="#f0fdf4" style="--scene-accent: #16a34a;">
+                <div class="scene-number" aria-hidden="true">04</div>
+                <div class="container scene-inner">
+                    <div class="card feature-card">
                         <div class="card-body">
                             <div class="feature-icon mb-3">⚡</div>
                             <h2 class="card-title h5">5 nächste Strom-Tankstellen</h2>
@@ -88,10 +96,13 @@
                         </div>
                     </div>
                 </div>
+            </section>
 
-                <!-- Feature 5: Karte -->
-                <div class="col-12 col-md-6">
-                    <div class="card feature-card h-100">
+            <!-- Szene 05: Karte -->
+            <section class="scene" data-bg="#fdf2f8" style="--scene-accent: #db2777;">
+                <div class="scene-number" aria-hidden="true">05</div>
+                <div class="container scene-inner">
+                    <div class="card feature-card">
                         <div class="card-body">
                             <div class="feature-icon mb-3">🗺️</div>
                             <h2 class="card-title h5">Karte</h2>
@@ -104,8 +115,7 @@
                         </div>
                     </div>
                 </div>
-
-            </div>
+            </section>
         </main>
 
         <footer class="app-footer py-4 text-center">

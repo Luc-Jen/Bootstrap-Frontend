@@ -54,15 +54,41 @@
 }
 
 /* Inhalt rutscht leicht in den Header hinein */
-.main-pull {
-    margin-top: -3rem;
+.scene {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 0;
+    overflow: hidden;           /* Karten, die von der Seite einfliegen, erzeugen keinen Scrollbalken */
+}
+
+.scene-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+}
+
+/* Riesige Zahl im Hintergrund jeder Szene */
+.scene-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: clamp(14rem, 40vw, 34rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--scene-accent);
+    opacity: 0.2;
+    pointer-events: none;
+    user-select: none;
 }
 
 /* Karten */
 .feature-card {
     border: 0;
     box-shadow: 0 0.5rem 1.5rem rgba(var(--bs-primary-rgb), 0.12);
-    border-top: 5px solid var(--bs-primary);
+    border-top: 5px solid var(--scene-accent, var(--bs-primary));
     transition: box-shadow 0.2s ease;
 }
 

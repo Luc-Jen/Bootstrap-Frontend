@@ -403,6 +403,9 @@
         // Störenfriede und Benachrichtigungen
         let flyerTimer;
         function flyer() {
+            if (ac.signal.aborted) {
+                return;
+            }
             const holder = make("div", "flyer");
             holder.innerHTML = `<span class="flyer-emoji">${pick(FLYERS)}</span>` + (Math.random() < 0.6 ? `<span class="flyer-bubble">${pick(BUBBLES)}</span>` : "");
             const fromLeft = Math.random() < 0.5;
@@ -417,6 +420,9 @@
 
         let pingTimer;
         function ping() {
+            if (ac.signal.aborted) {
+                return;
+            }
             const n = make("div", "ping", "🔔 " + pick(PINGS));
             gsap.timeline({ onComplete: () => n.remove() })
                 .from(n, { xPercent: 120, rotation: 8, duration: 0.6, ease: "back.out(2)" })
@@ -589,35 +595,45 @@
             }
         }, opts);
 
-        // Fake-Fehlerfenster poppen auf (mit Meme-Bild)
-        let dialogTimer;
-        function dialog() {
-            if (document.querySelectorAll(".xp").length < 5) {
-                const box = make("div", "xp");
-                box.innerHTML =
-                    '<div class="xp-title"><span>Fehler.exe</span><button type="button" class="xp-x" aria-label="Schliessen">×</button></div>'
-                    + '<div class="xp-body"><span class="xp-icon">⚠️</span><span class="xp-text"></span></div>'
-                    + '<div class="xp-btns"><button type="button" class="xp-yes">Ja</button><button type="button" class="xp-yes">Ja</button></div>';
-                box.querySelector(".xp-text").textContent = pick(DIALOG_TEXTS);
-                const meme = randomMeme();
-                if (meme) {
-                    box.querySelector(".xp-body").prepend(memeImg(meme, "xp-img"));
-                }
-                box.style.left = rand(3, Math.max(5, innerWidth - 300)) + "px";
-                box.style.top = rand(70, Math.max(80, innerHeight - 240)) + "px";
-                gsap.from(box, { scale: 0.2, opacity: 0, duration: 0.35, ease: "back.out(3)" });
-                const close = () => gsap.to(box, { scale: 0, opacity: 0, duration: 0.2, onComplete: () => box.remove() });
-                box.querySelector(".xp-x").addEventListener("click", close);
-                // "Ja" macht es nur schlimmer: noch ein Fenster
-                box.querySelectorAll(".xp-yes").forEach((b) => b.addEventListener("click", function () {
-                    close();
-                    dialog();
-                }));
-                setTimeout(() => box.isConnected && close(), 6500);
+        // Fake-Fehlerfenster poppen auf (mit Meme-Bild).
+        // alive() ist nur wahr, solange dieser Modus aktiv ist. Dadurch erzeugt kein übrig gebliebener Timer
+        // mehr Fenster, nachdem man den Modus gewechselt hat.
+        const alive = () => !ac.signal.aborted;
+        function spawnDialog() {
+            if (!alive() || document.querySelectorAll(".xp").length >= 5) {
+                return;
             }
-            dialogTimer = setTimeout(dialog, rand(5000, 9000));
+            const box = make("div", "xp");
+            box.innerHTML =
+                '<div class="xp-title"><span>Fehler.exe</span><button type="button" class="xp-x" aria-label="Schliessen">×</button></div>'
+                + '<div class="xp-body"><span class="xp-icon">⚠️</span><span class="xp-text"></span></div>'
+                + '<div class="xp-btns"><button type="button" class="xp-yes">Ja</button><button type="button" class="xp-yes">Ja</button></div>';
+            box.querySelector(".xp-text").textContent = pick(DIALOG_TEXTS);
+            const meme = randomMeme();
+            if (meme) {
+                box.querySelector(".xp-body").prepend(memeImg(meme, "xp-img"));
+            }
+            box.style.left = rand(3, Math.max(5, innerWidth - 300)) + "px";
+            box.style.top = rand(70, Math.max(80, innerHeight - 240)) + "px";
+            gsap.from(box, { scale: 0.2, opacity: 0, duration: 0.35, ease: "back.out(3)" });
+            const close = () => gsap.to(box, { scale: 0, opacity: 0, duration: 0.2, onComplete: () => box.remove() });
+            box.querySelector(".xp-x").addEventListener("click", close);
+            // "Ja" macht es nur schlimmer: noch ein Fenster (aber ohne neue Timer-Kette)
+            box.querySelectorAll(".xp-yes").forEach((b) => b.addEventListener("click", function () {
+                close();
+                spawnDialog();
+            }));
+            setTimeout(() => box.isConnected && close(), 6500);
         }
-        dialogTimer = setTimeout(dialog, 2500);
+        let dialogTimer;
+        function dialogLoop() {
+            if (!alive()) {
+                return;
+            }
+            spawnDialog();
+            dialogTimer = setTimeout(dialogLoop, rand(5000, 9000));
+        }
+        dialogTimer = setTimeout(dialogLoop, 2500);
         later(() => clearTimeout(dialogTimer));
 
         scrollCounter(ac.signal, (y) => `🌱 ${y} px gescrollt. Touch grass.`, 1500);
@@ -671,6 +687,9 @@
             // Meme-Bilder fliegen quer durchs Bild
             let flyTimer;
             function flyMeme() {
+                if (ac.signal.aborted) {
+                    return;
+                }
                 const m = pick(memes);
                 const holder = make("div", "meme-flyer");
                 holder.appendChild(memeImg(m));

@@ -1,4 +1,4 @@
-// SPASS-MODI (absichtlich viel zu viel). Oben rechts: Normal / ADHS / Meme.
+// SPASS-MODI (absichtlich viel zu viel). Oben rechts: Normal / ADHS / Meme (nur mit den eigenen Bildern aus memes/).
 // "Normal" = der schöne Stand ohne jeden dieser Effekte. Rückweg auf den Stand ohne Schalter: git switch main
 (function () {
     if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
@@ -44,13 +44,13 @@
         "Die Katze hat deine Hausaufgaben gelöscht."
     ];
 
-    // Welches Meme passt zu welcher Station (Teil des Namens) + Beschriftung oben/unten
-    const STATION_MEMES = [
-        { name: "Woman Yelling At Cat", top: "DU: LÄDT DAS BILD?", bottom: "KATZE: NÖ." },
-        { name: "Roll Safe", top: "KANN NICHT VERLIEREN", bottom: "WENN MAN NICHT NACHSCHAUT" },
-        { name: "This Is Fine", top: "WETTER: STURM", bottom: "ICH: ALLES BESTENS" },
-        { name: "Left Exit", top: "ICH: FOKUS", bottom: "LADESTATION GEFUNDEN" },
-        { name: "where monkey", top: "WO BIN ICH??", bottom: "KARTE: HIER." }
+    // Beschriftung für das Popup jeder Station (das Bild kommt aus den eigenen Reaktions-Memes)
+    const STATION_CAPTIONS = [
+        { top: "DU: LÄDT DAS BILD?", bottom: "KATZE: NÖ." },
+        { top: "KANN NICHT VERLIEREN", bottom: "WENN MAN NICHT NACHSCHAUT" },
+        { top: "WETTER: STURM", bottom: "ICH: ALLES BESTENS" },
+        { top: "ICH: FOKUS", bottom: "LADESTATION GEFUNDEN" },
+        { top: "WO BIN ICH??", bottom: "KARTE: HIER." }
     ];
     // Eigene Reaktions-Memes (Ordner memes/). Die Texte beschreiben immer die Situation des Programmierens,
     // nie die Personen auf den Bildern.
@@ -69,7 +69,6 @@
         ["BOOTSTRAP-KLASSEN", "ICH: WELCHE WAR DAS NOCH"],
         ["API: 200 OK", "MEINE SEITE: LEER"]
     ];
-    const UNSAFE = /9\/11|school bus|drowning|bernie|escobar|soldier|hannibal|grave|reaper|undertaker|communist|bush|trophy/i;
 
     const rand = gsap.utils.random;
     const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -95,30 +94,11 @@
     }
 
     // ------------------------------------------------------------------
-    // Meme-Vorlagen von imgflip (öffentliche API, ohne Schlüssel). Die Bilder werden
-    // beim Laden der Seite geholt und nicht im Projekt gespeichert.
+    // Meme-Bilder: ausschliesslich die eigenen Bilder aus dem Ordner memes/
     // ------------------------------------------------------------------
-    let memeList = [];
-    let memePromise = null;
-    function loadMemes() {
-        if (!memePromise) {
-            memePromise = fetch("https://api.imgflip.com/get_memes")
-                .then((r) => r.json())
-                .then(function (json) {
-                    memeList = json.data.memes.filter((m) => !UNSAFE.test(m.name)).concat(LOCAL_MEMES);
-                    return memeList;
-                })
-                .catch(function () {
-                    // Ohne imgflip bleiben die eigenen Bilder aus dem Ordner memes/
-                    memePromise = null;       // beim nächsten Einschalten nochmal versuchen
-                    memeList = LOCAL_MEMES.slice();
-                    return memeList;
-                });
-        }
-        return memePromise;
-    }
-    const memeByName = (part) => memeList.find((m) => m.name.toLowerCase().includes(part.toLowerCase()));
-    const randomMeme = () => (memeList.length ? pick(memeList) : null);
+    const memeList = LOCAL_MEMES;
+    const loadMemes = () => Promise.resolve(memeList);
+    const randomMeme = () => pick(memeList);
 
     function memeImg(meme, className) {
         const img = document.createElement("img");
@@ -455,7 +435,7 @@
     }
 
     // ------------------------------------------------------------------
-    // Meme-Modus (mit echten Meme-Vorlagen von imgflip)
+    // Meme-Modus (nur mit den eigenen Bildern aus memes/)
     // ------------------------------------------------------------------
     function enableMeme() {
         current = "meme";
@@ -512,16 +492,12 @@
         // Zu jeder Station ein passendes Meme, das als Popup erscheint
         let popTween = null;
         function showMemePopup(card, index) {
-            let spec = STATION_MEMES[index];
-            let meme = spec && memeByName(spec.name);
-            // Jedes zweite Mal ein eigenes Reaktions-Meme mit einem Spruch zum Programmieren
-            if (!meme || Math.random() < 0.5) {
+            // Eigenes Bild; mal mit der Beschriftung der Station, mal mit einem Programmier-Spruch
+            const meme = pick(LOCAL_MEMES);
+            let spec = STATION_CAPTIONS[index];
+            if (!spec || Math.random() < 0.5) {
                 const pair = pick(REACTION_CAPTIONS);
-                meme = pick(LOCAL_MEMES);
                 spec = { top: pair[0], bottom: pair[1] };
-            }
-            if (!meme) {
-                return;
             }
             document.querySelectorAll(".meme-pop").forEach((p) => p.remove());
             if (popTween) {

@@ -1,99 +1,292 @@
-/* Bootstrap-Variablen überschreiben, statt Klassen von Hand zu stylen */
+/* Bootstrap-Variablen überschreiben, statt Klassen von Hand zu stylen.
+   data-bs-theme="dark" im <html>-Tag schaltet Bootstrap auf den Dunkelmodus. */
 :root {
-    --bs-primary: #7c3aed;
-    --bs-primary-rgb: 124, 58, 237;
-    --bs-body-bg: #f5f3ff;
-    --bs-body-font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    --bs-border-radius: 0.9rem;
-    --bs-card-border-radius: 1.25rem;
-    --app-accent: #ec4899;
+    --app-pink: #ffcdfc;
+    --app-blue: #6cc4ef;
+    --app-green: #88ce02;
+    --app-cream: #fffce1;
+    --bs-primary: #ffcdfc;
+    --bs-primary-rgb: 255, 205, 252;
+    --bs-body-font-family: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+    --bs-border-radius: 1rem;
+    --bs-card-border-radius: 1.5rem;
 }
 
-/* Button übernimmt die Hauptfarbe über Bootstrap-Button-Variablen */
+[data-bs-theme="dark"] {
+    --bs-body-bg: #0e100f;
+    --bs-body-bg-rgb: 14, 16, 15;
+    --bs-body-color: #fffce1;
+    --bs-body-color-rgb: 255, 252, 225;
+    --bs-secondary-color: rgba(255, 252, 225, 0.6);
+    --bs-tertiary-bg: #1a1d1b;
+    --bs-border-color: rgba(255, 252, 225, 0.12);
+}
+
+/* Buttons: rosa mit dunkler Schrift */
 .btn-primary {
-    --bs-btn-bg: var(--bs-primary);
-    --bs-btn-border-color: var(--bs-primary);
-    --bs-btn-hover-bg: #6d28d9;
-    --bs-btn-hover-border-color: #6d28d9;
-    --bs-btn-active-bg: #5b21b6;
-    --bs-btn-active-border-color: #5b21b6;
-    --bs-btn-padding-y: 0.6rem;
-    --bs-btn-font-weight: 600;
+    --bs-btn-color: #0e100f;
+    --bs-btn-bg: var(--app-pink);
+    --bs-btn-border-color: var(--app-pink);
+    --bs-btn-hover-color: #0e100f;
+    --bs-btn-hover-bg: #ffe3fd;
+    --bs-btn-hover-border-color: #ffe3fd;
+    --bs-btn-active-color: #0e100f;
+    --bs-btn-active-bg: #f4a8f0;
+    --bs-btn-active-border-color: #f4a8f0;
+    --bs-btn-padding-y: 0.65rem;
+    --bs-btn-font-weight: 700;
+    --bs-btn-border-radius: 999px;
 }
 
-/* Header mit Farbverlauf */
-.app-header {
-    background: linear-gradient(135deg, var(--bs-primary), var(--app-accent), var(--bs-primary));
-    background-size: 200% 200%;     /* grösser als der Header, damit GSAP den Verlauf verschieben kann */
-    background-position: 0% 0%;
-    color: var(--bs-white);
-    padding-bottom: 4rem;
-    min-height: 85vh;            /* grosser Header: die Karten starten unter dem sichtbaren Bereich */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
+.btn-outline-primary {
+    --bs-btn-color: var(--app-pink);
+    --bs-btn-border-color: var(--app-pink);
+    --bs-btn-hover-color: #0e100f;
+    --bs-btn-hover-bg: var(--app-pink);
+    --bs-btn-hover-border-color: var(--app-pink);
+    --bs-btn-border-radius: 999px;
 }
 
-.scroll-hint {
-    opacity: 0.8;
-    letter-spacing: 0.05em;
+.input-group .form-control {
+    border-top-left-radius: 999px;
+    border-bottom-left-radius: 999px;
+    padding-left: 1.1rem;
 }
 
-/* Fortschrittsbalken oben am Fensterrand */
+.input-group .btn-outline-primary {
+    border-top-right-radius: 999px;
+    border-bottom-right-radius: 999px;
+}
+
+/* ---------- Fortschrittsbalken ---------- */
 .scroll-progress {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 5px;
-    background: var(--app-accent);
+    background: linear-gradient(90deg, var(--app-blue), var(--app-pink));
     transform: scaleX(0);
     transform-origin: left;
     z-index: 1030;
 }
 
-/* Inhalt rutscht leicht in den Header hinein */
-.scene {
+/* ---------- Hero ---------- */
+.app-header {
     position: relative;
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 6rem 0;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-kicker {
+    display: inline-block;
+    color: var(--app-pink);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 1.5rem;
+}
+
+.hero-title {
+    font-size: clamp(4rem, 14vw, 11rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--app-pink);
+    margin-bottom: 2rem;
+}
+
+.hero-title .line {
+    overflow: hidden;           /* Zeichen fahren aus dem Nichts nach oben */
+}
+
+.hero-lead {
+    max-width: 38rem;
+    margin: 0 auto;
+    font-size: 1.25rem;
+    color: var(--bs-secondary-color);
+}
+
+.scroll-hint {
+    margin-top: 3rem;
+    letter-spacing: 0.05em;
+    color: var(--app-cream);
+    opacity: 0.7;
+}
+
+/* Schwebende Farbformen */
+.blob {
+    position: absolute;
+    z-index: 1;
+    border-radius: 999px;
+    will-change: transform;
+}
+
+.blob-1 {
+    width: 22vw;
+    height: 22vw;
+    min-width: 140px;
+    min-height: 140px;
+    left: 4%;
+    top: 14%;
+    background: linear-gradient(160deg, #ffcdfc, #b277e8);
+    border-radius: 40% 60% 55% 45%;
+}
+
+.blob-2 {
+    width: 20vw;
+    height: 9vw;
+    min-width: 120px;
+    min-height: 60px;
+    right: 6%;
+    top: 22%;
+    background: linear-gradient(90deg, #6e6cff, #c9b0ff);
+}
+
+.blob-3 {
+    width: 7vw;
+    height: 7vw;
+    min-width: 50px;
+    min-height: 50px;
+    left: 22%;
+    bottom: 12%;
+    background: var(--app-green);
+}
+
+.blob-4 {
+    width: 26vw;
+    height: 8vw;
+    min-width: 150px;
+    min-height: 50px;
+    right: 8%;
+    bottom: 14%;
+    background: linear-gradient(90deg, #a69bb0, #e0b7dc);
+}
+
+/* ---------- Pipeline ---------- */
+.pipeline {
+    position: relative;
+}
+
+.pipeline-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: visible;
+}
+
+.pipe {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Die leere Röhre (wird beim Scrollen von der Kugel "gefüllt") */
+.pipe-base {
+    stroke: var(--app-cream);
+    stroke-opacity: 0.07;
+    stroke-width: 76px;
+}
+
+.pipe-outer {
+    stroke: var(--app-blue);
+    stroke-width: 76px;
+}
+
+.pipe-mid {
+    stroke: #a9bdf5;
+    stroke-width: 48px;
+}
+
+.pipe-core {
+    stroke: var(--app-pink);
+    stroke-width: 20px;
+}
+
+#pipe-ball {
+    filter: drop-shadow(0 0 18px rgba(255, 205, 252, 0.8));
+}
+
+/* ---------- Szenen ---------- */
+.scene {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 6rem 4vw;
     overflow: hidden;           /* Karten, die von der Seite einfliegen, erzeugen keinen Scrollbalken */
+}
+
+.scene:nth-of-type(odd) {
+    justify-content: flex-start;    /* Karte links, Leitung rechts */
+}
+
+.scene:nth-of-type(even) {
+    justify-content: flex-end;      /* Karte rechts, Leitung links */
 }
 
 .scene-inner {
     position: relative;
     z-index: 1;
-    max-width: 680px;
+    width: min(100%, 560px, 46vw);
 }
 
-/* Riesige Zahl im Hintergrund jeder Szene */
+/* Riesige Umriss-Zahl im Hintergrund jeder Szene */
 .scene-number {
     position: absolute;
     top: 50%;
-    left: 50%;
-    font-size: clamp(14rem, 40vw, 34rem);
-    font-weight: 900;
+    font-size: clamp(14rem, 36vw, 32rem);
+    font-weight: 800;
     line-height: 1;
-    color: var(--scene-accent);
-    opacity: 0.2;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--scene-accent);
+    opacity: 0.35;
     pointer-events: none;
     user-select: none;
+    z-index: 0;
 }
 
-/* Karten */
+.scene:nth-of-type(odd) .scene-number {
+    left: 80%;
+}
+
+.scene:nth-of-type(even) .scene-number {
+    left: 20%;
+}
+
+/* ---------- Karten ---------- */
 .feature-card {
-    border: 0;
-    box-shadow: 0 0.5rem 1.5rem rgba(var(--bs-primary-rgb), 0.12);
-    border-top: 5px solid var(--scene-accent, var(--bs-primary));
-    transition: box-shadow 0.2s ease;
+    background-color: #151816;
+    border: 1px solid var(--bs-border-color);
+    border-top: 5px solid var(--scene-accent, var(--app-pink));
+    box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.4);
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
 }
 
-.feature-card:hover {
-    box-shadow: 0 1rem 2rem rgba(var(--bs-primary-rgb), 0.25);
+/* Wird per JS gesetzt, wenn die Kugel diese Station erreicht */
+.feature-card.is-active {
+    box-shadow: 0 0 0 1px var(--scene-accent), 0 0 3rem -0.5rem var(--scene-accent);
+}
+
+.feature-card .card-body {
+    padding: 1.75rem;
+}
+
+.card-title {
+    font-size: 1.6rem;
+    font-weight: 700;
 }
 
 .feature-icon {
@@ -104,10 +297,10 @@
     justify-content: center;
     font-size: 1.8rem;
     border-radius: 1rem;
-    background-color: rgba(var(--bs-primary-rgb), 0.1);
+    background-color: color-mix(in srgb, var(--scene-accent) 18%, transparent);
 }
 
-/* Bereich, in den später die Ergebnisse kommen */
+/* Bereich, in den die Ergebnisse kommen */
 .output-box {
     min-height: 120px;
     padding: 1rem;
@@ -121,16 +314,6 @@
     text-align: center;
 }
 
-.output-box img {
-    max-width: 100%;
-    border-radius: var(--bs-border-radius);
-}
-
-.app-footer {
-    color: var(--bs-secondary-color);
-}
-
-/* Ergebnis-Bereich, sobald Daten geladen sind */
 .output-box.filled {
     display: block;
     text-align: left;
@@ -138,15 +321,50 @@
     border-style: solid;
 }
 
+.output-box img {
+    max-width: 100%;
+    border-radius: var(--bs-border-radius);
+}
+
 #leaflet-map {
     height: 300px;
     border-radius: var(--bs-border-radius);
 }
 
-/* Eingabefelder immer bedienbar */
 .feature-card input {
     -webkit-user-select: text;
     user-select: text;
     position: relative;
     z-index: 1;
+}
+
+.app-footer {
+    color: var(--bs-secondary-color);
+}
+
+/* ---------- Handy: Leitung links, Karten daneben ---------- */
+@media (max-width: 767.98px) {
+    .scene {
+        padding: 4rem 1rem 4rem 5.5rem;
+        justify-content: flex-start !important;
+    }
+
+    .scene-number,
+    .scene:nth-of-type(odd) .scene-number,
+    .scene:nth-of-type(even) .scene-number {
+        left: 60%;
+    }
+
+    .pipe-base,
+    .pipe-outer {
+        stroke-width: 44px;
+    }
+
+    .pipe-mid {
+        stroke-width: 28px;
+    }
+
+    .pipe-core {
+        stroke-width: 12px;
+    }
 }

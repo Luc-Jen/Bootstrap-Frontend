@@ -1,9 +1,17 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-bs-theme="dark">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Bootstrap Frontend</title>
+
+        <!-- Schrift -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap"
+            rel="stylesheet"
+        >
 
         <!-- Bootstrap CSS -->
         <link
@@ -24,18 +32,42 @@
         <!-- Fortschrittsbalken, wächst beim Scrollen -->
         <div class="scroll-progress"></div>
 
-        <header class="app-header text-center">
-            <div class="container py-5 hero-content">
-                <span class="badge rounded-pill text-bg-light mb-3">Bootstrap 5 &middot; JavaScript &middot; APIs</span>
-                <h1 class="display-4 fw-bold">Dein Daten-Dashboard</h1>
-                <p class="lead mb-0">Katzen, Bitcoin, Wetter, Strom-Tankstellen und Karte &ndash; alles auf einen Klick</p>
-                <p class="scroll-hint mt-5 mb-0">Scrolle nach unten &darr;</p>
+        <header class="app-header">
+            <!-- schwebende Farbformen im Hintergrund -->
+            <div class="blob blob-1" data-speed="1.6"></div>
+            <div class="blob blob-2" data-speed="0.8"></div>
+            <div class="blob blob-3" data-speed="2.2"></div>
+            <div class="blob blob-4" data-speed="1.2"></div>
+
+            <div class="container hero-content">
+                <span class="hero-kicker">Bootstrap 5 &middot; GSAP &middot; APIs</span>
+                <h1 class="hero-title">Daten<br>Dashboard</h1>
+                <p class="hero-lead">Katzen, Bitcoin, Wetter, Strom-Tankstellen und Karte &ndash; eine Kugel rollt dich durch alle Stationen.</p>
+                <p class="scroll-hint">Scrolle nach unten &darr;</p>
             </div>
         </header>
 
-        <main>
+        <main class="pipeline" id="pipeline">
+            <!-- Die Leitung wird per JavaScript auf die Szenen angepasst (animations.js) -->
+            <svg class="pipeline-svg" id="pipeline-svg" aria-hidden="true">
+                <defs>
+                    <radialGradient id="ball-gradient" cx="35%" cy="30%" r="75%">
+                        <stop offset="0" stop-color="#ffffff"/>
+                        <stop offset="0.35" stop-color="#ffcdfc"/>
+                        <stop offset="1" stop-color="#8fa6ff"/>
+                    </radialGradient>
+                </defs>
+                <path id="pipe-base" class="pipe pipe-base"/>
+                <path id="pipe-path" class="pipe pipe-outer"/>
+                <path id="pipe-mid" class="pipe pipe-mid"/>
+                <path id="pipe-core" class="pipe pipe-core"/>
+                <g id="pipe-ball">
+                    <circle r="30" fill="url(#ball-gradient)"/>
+                </g>
+            </svg>
+
             <!-- Szene 01: Katze -->
-            <section class="scene" data-bg="#f5f3ff" style="--scene-accent: #7c3aed;">
+            <section class="scene" data-bg="#120f17" style="--scene-accent: #c4a1ff;">
                 <div class="scene-number" aria-hidden="true">01</div>
                 <div class="container scene-inner">
                     <div class="card feature-card">
@@ -50,7 +82,7 @@
             </section>
 
             <!-- Szene 02: Bitcoin -->
-            <section class="scene" data-bg="#fff7ed" style="--scene-accent: #f97316;">
+            <section class="scene" data-bg="#17120d" style="--scene-accent: #ffb067;">
                 <div class="scene-number" aria-hidden="true">02</div>
                 <div class="container scene-inner">
                     <div class="card feature-card">
@@ -65,7 +97,7 @@
             </section>
 
             <!-- Szene 03: Wetter -->
-            <section class="scene" data-bg="#ecfeff" style="--scene-accent: #0891b2;">
+            <section class="scene" data-bg="#0c1517" style="--scene-accent: #6cc4ef;">
                 <div class="scene-number" aria-hidden="true">03</div>
                 <div class="container scene-inner">
                     <div class="card feature-card">
@@ -80,7 +112,7 @@
             </section>
 
             <!-- Szene 04: Tankstellen -->
-            <section class="scene" data-bg="#f0fdf4" style="--scene-accent: #16a34a;">
+            <section class="scene" data-bg="#0e150c" style="--scene-accent: #88ce02;">
                 <div class="scene-number" aria-hidden="true">04</div>
                 <div class="container scene-inner">
                     <div class="card feature-card">
@@ -99,7 +131,7 @@
             </section>
 
             <!-- Szene 05: Karte -->
-            <section class="scene" data-bg="#fdf2f8" style="--scene-accent: #db2777;">
+            <section class="scene" data-bg="#170d14" style="--scene-accent: #ff8ad8;">
                 <div class="scene-number" aria-hidden="true">05</div>
                 <div class="container scene-inner">
                     <div class="card feature-card">
@@ -118,7 +150,7 @@
             </section>
         </main>
 
-        <footer class="app-footer py-4 text-center">
+        <footer class="app-footer py-5 text-center">
             <small>Programmierkurs BBW &middot; Bootstrap Frontend</small>
         </footer>
 
@@ -132,8 +164,10 @@
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
         <!-- GSAP + ScrollTrigger (Animationen) -->
-        <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 
         <!-- Eigenes JS -->
         <script src="app.js"></script>

@@ -1,45 +1,63 @@
-// GSAP: das ScrollTrigger-Plugin muss einmal registriert werden
-gsap.registerPlugin(ScrollTrigger);
+// Falls GSAP nicht geladen werden konnte, steht der Grund in der Browser-Konsole
+if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
+    console.error("GSAP oder ScrollTrigger wurde nicht geladen (Internet/CDN prüfen).");
+} else {
+    gsap.registerPlugin(ScrollTrigger);
 
-// 1) Karten gleiten beim Scrollen ein
-// Jede Karte einzeln, damit jede erst startet, wenn man sie erreicht
-gsap.utils.toArray(".feature-card").forEach(function (card) {
-    gsap.from(card, {
-        opacity: 0,              // Startzustand: unsichtbar ...
-        y: 100,                  // ... 100px weiter unten ...
-        scale: 0.9,              // ... und etwas kleiner
-        duration: 0.9,           // Dauer in Sekunden
-        ease: "back.out(1.4)",   // leichtes Überschwingen
-        clearProps: "transform", // danach den Transform wieder entfernen
+    // 1) Karten fliegen abwechselnd von links und rechts ein, drehen sich dabei
+    //    und sind direkt an die Scroll-Position gekoppelt (scrub)
+    gsap.utils.toArray(".feature-card").forEach(function (card, i) {
+        const fromLeft = i % 2 === 0;
+        gsap.from(card, {
+            x: fromLeft ? -400 : 400,      // weit von der Seite
+            rotation: fromLeft ? -15 : 15, // schräg gedreht
+            scale: 0.5,                    // klein
+            opacity: 0,
+            ease: "power2.out",
+            scrollTrigger: {
+                trigger: card,
+                start: "top 100%",         // beginnt, sobald die Karte unten ins Bild kommt
+                end: "top 55%",            // fertig, wenn sie etwa in der Mitte ist
+                scrub: 1                   // folgt dem Scrollen (1 Sekunde Nachlauf)
+            }
+        });
+    });
+
+    // 2) Header: Text wird beim Scrollen grösser, wandert nach oben und blendet aus
+    gsap.to(".hero-content", {
+        scale: 1.6,
+        yPercent: -40,
+        opacity: 0,
+        ease: "none",
         scrollTrigger: {
-            trigger: card,       // dieses Element löst die Animation aus
-            start: "top 85%"     // Oberkante der Karte erreicht 85% der Fensterhöhe
+            trigger: ".app-header",
+            start: "top top",
+            end: "bottom top",
+            scrub: true
         }
     });
-});
 
-// 2) Parallax: Der Header-Text wandert langsamer als die Seite und blendet aus
-// scrub: true koppelt die Animation direkt an die Scroll-Position (statt einmal abzulaufen)
-gsap.to(".hero-content", {
-    yPercent: 40,
-    opacity: 0,
-    ease: "none",                // linear, damit es exakt der Scroll-Bewegung folgt
-    scrollTrigger: {
-        trigger: ".app-header",
-        start: "top top",        // Start: Header-Oberkante am Fensterrand
-        end: "bottom top",       // Ende: Header-Unterkante am Fensterrand
-        scrub: true
-    }
-});
+    // 3) Header-Hintergrund: Farbverlauf verschiebt sich beim Scrollen
+    gsap.to(".app-header", {
+        backgroundPosition: "100% 100%",
+        ease: "none",
+        scrollTrigger: {
+            trigger: ".app-header",
+            start: "top top",
+            end: "bottom top",
+            scrub: true
+        }
+    });
 
-// 3) Fortschrittsbalken: wächst mit der Scroll-Position von 0 auf 100%
-gsap.to(".scroll-progress", {
-    scaleX: 1,
-    ease: "none",
-    scrollTrigger: {
-        trigger: document.body,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.3               // Zahl = Verzögerung in Sekunden, wirkt weicher
-    }
-});
+    // 4) Fortschrittsbalken oben
+    gsap.to(".scroll-progress", {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: {
+            trigger: document.body,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.3
+        }
+    });
+}

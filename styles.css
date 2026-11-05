@@ -23,7 +23,9 @@
 
 /* Header mit Farbverlauf */
 .app-header {
-    background: linear-gradient(135deg, var(--bs-primary), var(--app-accent));
+    background: linear-gradient(135deg, var(--bs-primary), var(--app-accent), var(--bs-primary));
+    background-size: 200% 200%;     /* grösser als der Header, damit GSAP den Verlauf verschieben kann */
+    background-position: 0% 0%;
     color: var(--bs-white);
     padding-bottom: 4rem;
     min-height: 85vh;            /* grosser Header: die Karten starten unter dem sichtbaren Bereich */

@@ -26,6 +26,29 @@
     background: linear-gradient(135deg, var(--bs-primary), var(--app-accent));
     color: var(--bs-white);
     padding-bottom: 4rem;
+    min-height: 85vh;            /* grosser Header: die Karten starten unter dem sichtbaren Bereich */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.scroll-hint {
+    opacity: 0.8;
+    letter-spacing: 0.05em;
+}
+
+/* Fortschrittsbalken oben am Fensterrand */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--app-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    z-index: 1030;
 }
 
 /* Inhalt rutscht leicht in den Header hinein */

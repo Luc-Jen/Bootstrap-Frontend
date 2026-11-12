@@ -22,6 +22,12 @@
     --bs-border-color: rgba(255, 252, 225, 0.12);
 }
 
+/* Bootstrap schaltet weiches Scrollen ein. ScrollTrigger misst die Positionen aber nur richtig, wenn das
+   Scrollen sofort passiert, sonst sitzen gepinnte Szenen an der falschen Stelle. */
+:root {
+    scroll-behavior: auto;
+}
+
 /* Buttons: rosa mit dunkler Schrift */
 .btn-primary {
     --bs-btn-color: #0e100f;
@@ -633,4 +639,267 @@
     fill: var(--bs-secondary-color);
     font-size: 11px;
     font-weight: 400;
+}
+
+/* ---------- Katzen-Tinder ---------- */
+.tinder {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px dashed var(--bs-border-color);
+}
+
+.tinder-stats {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    color: var(--bs-secondary-color);
+}
+
+.tinder-stats b {
+    color: var(--bs-body-color);
+}
+
+.feature-card.tinder-open #cat-output,
+.feature-card.tinder-open #cat-btn {
+    display: none;
+}
+
+.tinder-stack {
+    position: relative;
+    width: min(100%, 340px, calc((100vh - 380px) * 0.75));
+    min-width: 220px;
+    aspect-ratio: 3 / 4;
+    margin: 1rem auto;
+    outline: none;
+}
+
+.tinder-stack:focus-visible {
+    outline: 2px solid var(--scene-accent);
+    outline-offset: 8px;
+    border-radius: 1.25rem;
+}
+
+.tcard {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: #0e100f;
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.5);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.tcard:active {
+    cursor: grabbing;
+}
+
+.tcard img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.tcard-info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 3.5rem 1rem 1rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+    color: #fff;
+    pointer-events: none;
+}
+
+.tcard-name {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.tcard-name span {
+    font-weight: 400;
+}
+
+.tcard-km {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.tcard-bio {
+    margin-top: 0.3rem;
+    font-size: 0.95rem;
+}
+
+.tstamp {
+    position: absolute;
+    top: 1.2rem;
+    padding: 0.1rem 0.7rem;
+    border: 4px solid;
+    border-radius: 0.5rem;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tstamp-like {
+    left: 1rem;
+    color: #88ce02;
+    transform: rotate(-14deg);
+}
+
+.tstamp-nope {
+    right: 1rem;
+    color: #ff6b6b;
+    transform: rotate(14deg);
+}
+
+.tinder-actions {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.tinder-circle {
+    width: 4rem;
+    height: 4rem;
+    border: 3px solid;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.tinder-circle:hover {
+    transform: scale(1.12);
+}
+
+.tinder-circle:active {
+    transform: scale(0.94);
+}
+
+.tinder-circle.is-nope {
+    color: #ff6b6b;
+    border-color: #ff6b6b;
+}
+
+.tinder-circle.is-nope:hover {
+    background: #ff6b6b;
+    color: #0e100f;
+}
+
+.tinder-circle.is-like {
+    color: #88ce02;
+    border-color: #88ce02;
+}
+
+.tinder-circle.is-like:hover {
+    background: #88ce02;
+    color: #0e100f;
+}
+
+.tinder-hint {
+    margin: 0.9rem 0 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--bs-secondary-color);
+}
+
+.tinder-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-align: center;
+    border: 2px dashed var(--bs-border-color);
+    border-radius: 1.25rem;
+}
+
+.tinder-empty p {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.tinder-match {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 1rem;
+    text-align: center;
+    border-radius: 1.25rem;
+    background: rgba(14, 16, 15, 0.82);
+    color: #fff;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.tinder-match-title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--app-pink);
+    text-shadow: 0 0 24px var(--app-pink);
+}
+
+.tinder-heart {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    font-size: 1.6rem;
+    pointer-events: none;
+}
+
+.tinder-gallery {
+    margin-top: 1.5rem;
+}
+
+.tinder-gallery-title {
+    margin-bottom: 0.6rem;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.tinder-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tinder-thumb {
+    width: 4rem;
+    height: 4rem;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid var(--scene-accent, var(--app-pink));
+    border-radius: 0.8rem;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.tinder-thumb:hover {
+    transform: scale(1.1) rotate(-3deg);
+    opacity: 0.7;
+}
+
+.tinder-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }

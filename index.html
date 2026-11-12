@@ -82,6 +82,25 @@
                             <h2 class="card-title h5">Zufällige Katze</h2>
                             <div id="cat-output" class="output-box my-3">Noch kein Bild geladen</div>
                             <button class="btn btn-primary w-100" id="cat-btn">Bild laden</button>
+                            <button class="btn btn-outline-primary w-100 mt-2" id="tinder-btn">Katzen-Tinder starten 🐾</button>
+
+                            <!-- Katzen-Tinder: Karten nach links oder rechts wischen -->
+                            <div class="tinder" id="tinder" hidden>
+                                <div class="tinder-stats" aria-live="polite">
+                                    <span>✖ <b id="tinder-nopes">0</b> Nö</span>
+                                    <span>♥ <b id="tinder-likes">0</b> Miau</span>
+                                </div>
+                                <div class="tinder-stack" id="tinder-stack" tabindex="0" aria-label="Katzen-Stapel. Pfeiltaste links für Nö, rechts für Miau."></div>
+                                <div class="tinder-actions">
+                                    <button type="button" class="tinder-circle is-nope" id="tinder-nope-btn" aria-label="Nö">✖</button>
+                                    <button type="button" class="tinder-circle is-like" id="tinder-like-btn" aria-label="Miau">♥</button>
+                                </div>
+                                <p class="tinder-hint">Zieh die Karte nach rechts (Miau) oder links (Nö), oder nutze die Pfeiltasten.</p>
+                                <div class="tinder-gallery" id="tinder-gallery" hidden>
+                                    <h3 class="tinder-gallery-title">Meine Lieblingskatzen <span id="tinder-count"></span></h3>
+                                    <div class="tinder-thumbs" id="tinder-thumbs"></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -237,10 +256,12 @@
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
 
         <!-- Eigenes JS -->
         <script src="app.js"></script>
         <script src="bitcoin-chart.js"></script>
+        <script src="cat-tinder.js"></script>
         <script src="animations.js"></script>
 
         <!-- ADHS-Modus (nur auf dem Branch "overkill") -->

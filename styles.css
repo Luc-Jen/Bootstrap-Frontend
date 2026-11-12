@@ -480,3 +480,157 @@
         stroke-width: 12px;
     }
 }
+
+/* ---------- Bitcoin-Kursverlauf ---------- */
+.btc-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: space-between;
+}
+
+.btc-seg {
+    display: inline-flex;
+    gap: 0.15rem;
+    padding: 0.2rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 999px;
+}
+
+.btc-pill {
+    padding: 0.25rem 0.8rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--app-cream);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btc-pill:hover:not(.is-on) {
+    background: rgba(255, 252, 225, 0.12);
+}
+
+.btc-pill.is-on {
+    background: var(--scene-accent, var(--app-pink));
+    color: #0e100f;
+}
+
+.btc-chart {
+    margin-top: 1.25rem;
+    padding: 1rem 1rem 0.5rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-card-border-radius);
+    background: #151816;
+    box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.4);
+}
+
+.btc-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.btc-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--bs-secondary-color);
+}
+
+.btc-price {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.btc-change {
+    padding: 0.25rem 0.8rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.btc-change.is-up {
+    background: rgba(136, 206, 2, 0.18);
+    color: var(--app-green);
+}
+
+.btc-change.is-down {
+    background: rgba(255, 107, 107, 0.18);
+    color: #ff6b6b;
+}
+
+.btc-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    touch-action: none;
+}
+
+.btc-svg .btc-line {
+    fill: none;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.btc-svg .btc-grid {
+    stroke: rgba(255, 252, 225, 0.08);
+    stroke-dasharray: 4 6;
+}
+
+.btc-svg .btc-axis {
+    fill: var(--bs-secondary-color);
+    font-size: 11px;
+}
+
+.btc-svg .btc-mark circle {
+    fill: var(--app-cream);
+}
+
+.btc-svg .btc-mark text {
+    fill: var(--app-cream);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.btc-svg .btc-coin-text {
+    fill: #8a5a00;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.btc-svg .btc-hover line {
+    stroke: var(--app-cream);
+    stroke-opacity: 0.4;
+    stroke-dasharray: 3 4;
+}
+
+.btc-svg .btc-hover circle {
+    fill: var(--app-pink);
+    stroke: #0e100f;
+    stroke-width: 2;
+}
+
+.btc-svg .btc-hover rect {
+    fill: #0e100f;
+    stroke: rgba(255, 252, 225, 0.25);
+}
+
+.btc-svg .btc-hover text {
+    fill: var(--app-cream);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.btc-svg .btc-hover .btc-axis {
+    fill: var(--bs-secondary-color);
+    font-size: 11px;
+    font-weight: 400;
+}

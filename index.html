@@ -94,6 +94,7 @@
                     <div class="row align-items-center g-5">
                         <div class="col-lg-6">
                             <div class="coin-stage"><div class="coin" id="coin"></div></div>
+                            <div class="btc-chart" id="btc-chart" hidden aria-live="polite"></div>
                         </div>
                         <div class="col-lg-6">
                             <div class="scene-inner">
@@ -103,6 +104,18 @@
                             <h2 class="card-title h5">Bitcoin-Preis</h2>
                             <div id="bitcoin-output" class="output-box my-3">USD: – <br> CHF: –</div>
                             <button class="btn btn-primary w-100" id="bitcoin-btn">Preis abrufen</button>
+                                        <div class="btc-controls mt-3">
+                                            <div class="btc-seg" role="group" aria-label="Zeitraum">
+                                                <button type="button" class="btc-pill" data-days="1">24 h</button>
+                                                <button type="button" class="btc-pill is-on" data-days="7">7 Tage</button>
+                                                <button type="button" class="btc-pill" data-days="30">30 Tage</button>
+                                            </div>
+                                            <div class="btc-seg" role="group" aria-label="Währung">
+                                                <button type="button" class="btc-pill is-on" data-cur="usd">USD</button>
+                                                <button type="button" class="btc-pill" data-cur="chf">CHF</button>
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-outline-primary w-100 mt-2" id="btc-chart-btn">Kursverlauf zeigen 📈</button>
                         </div>
                     </div>
                             </div>
@@ -227,6 +240,7 @@
 
         <!-- Eigenes JS -->
         <script src="app.js"></script>
+        <script src="bitcoin-chart.js"></script>
         <script src="animations.js"></script>
 
         <!-- ADHS-Modus (nur auf dem Branch "overkill") -->

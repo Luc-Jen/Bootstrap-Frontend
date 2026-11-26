@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de" data-bs-theme="dark">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Praktikum bewerben</title>
+
+        <!-- Schrift -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap"
+            rel="stylesheet"
+        >
+
+        <!-- Bootstrap CSS -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        >
+
+        <!-- Eigenes CSS: Grundfarben und Buttons wie auf der Startseite, danach die Formular-Styles -->
+        <link href="styles.css" rel="stylesheet">
+        <link href="bewerbung.css" rel="stylesheet">
+    </head>
+    <body>
+        <main class="container application py-5">
+
+            <a class="app-link back-link" href="index.html">&larr; Zurück zum Dashboard</a>
+
+            <header class="text-center my-4">
+                <h1 class="application-title">Praktikum bewerben</h1>
+                <p class="text-body-secondary mb-0">Schön, dass du dabei sein willst. Fülle die fünf Abschnitte aus.</p>
+            </header>
+
+            <!-- Der Endpoint zur Speicherung folgt später (dann kommt hier action="..." dazu).
+                 multipart/form-data ist nötig, damit die PDF-Datei mitgeschickt werden kann. -->
+            <form id="application-form" method="post" enctype="multipart/form-data">
+
+                <!-- 1) Persönliche Angaben -->
+                <section class="form-section" aria-labelledby="heading-person">
+                    <h2 class="section-title" id="heading-person"><span class="section-number">1</span> Persönliche Angaben</h2>
+
+                    <div class="row g-3">
+                        <fieldset class="col-12">
+                            <legend class="form-label">Geschlecht</legend>
+                            <div class="choice-group">
+                                <input type="radio" class="btn-check" name="gender" id="gender-female" value="weiblich">
+                                <label class="choice" for="gender-female">Frau</label>
+
+                                <input type="radio" class="btn-check" name="gender" id="gender-male" value="maennlich">
+                                <label class="choice" for="gender-male">Herr</label>
+
+                                <input type="radio" class="btn-check" name="gender" id="gender-diverse" value="divers">
+                                <label class="choice" for="gender-diverse">Divers</label>
+
+                                <input type="radio" class="btn-check" name="gender" id="gender-none" value="keine-angabe">
+                                <label class="choice" for="gender-none">Keine Angabe</label>
+                            </div>
+                        </fieldset>
+
+                        <div class="col-sm-6">
+                            <label class="form-label" for="first-name">Vorname</label>
+                            <input type="text" class="form-control" id="first-name" name="firstName" autocomplete="given-name">
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label" for="last-name">Name</label>
+                            <input type="text" class="form-control" id="last-name" name="lastName" autocomplete="family-name">
+                        </div>
+
+                        <div class="col-sm-6 col-md-5">
+                            <label class="form-label" for="birthdate">Geburtsdatum</label>
+                            <input type="date" class="form-control" id="birthdate" name="birthdate" autocomplete="bday">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2) Adresse -->
+                <section class="form-section" aria-labelledby="heading-address">
+                    <h2 class="section-title" id="heading-address"><span class="section-number">2</span> Adresse</h2>
+
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label" for="street">Strasse und Nr.</label>
+                            <input type="text" class="form-control" id="street" name="street" autocomplete="street-address">
+                        </div>
+
+                        <!-- PLZ ist kurz, der Ort braucht mehr Platz -->
+                        <div class="col-4 col-sm-3">
+                            <label class="form-label" for="zip">PLZ</label>
+                            <input type="text" class="form-control" id="zip" name="zip" inputmode="numeric" autocomplete="postal-code">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <label class="form-label" for="city">Ort</label>
+                            <input type="text" class="form-control" id="city" name="city" autocomplete="address-level2">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3) Kontakt -->
+                <section class="form-section" aria-labelledby="heading-contact">
+                    <h2 class="section-title" id="heading-contact"><span class="section-number">3</span> Kontakt</h2>
+
+                    <div class="row g-3">
+                        <div class="col-md-7">
+                            <label class="form-label" for="email">E-Mail</label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="name@beispiel.ch" autocomplete="email">
+                        </div>
+                        <div class="col-sm-8 col-md-5">
+                            <label class="form-label" for="mobile">Handy-Nummer</label>
+                            <input type="tel" class="form-control" id="mobile" name="mobile" placeholder="079 123 45 67" autocomplete="tel">
+                        </div>
+
+                        <fieldset class="col-12">
+                            <legend class="form-label">Bevorzugte Art der Kontaktaufnahme</legend>
+                            <div class="choice-group">
+                                <input type="radio" class="btn-check" name="contactBy" id="contact-email" value="email">
+                                <label class="choice" for="contact-email">E-Mail</label>
+
+                                <input type="radio" class="btn-check" name="contactBy" id="contact-phone" value="telefon">
+                                <label class="choice" for="contact-phone">Anruf</label>
+
+                                <input type="radio" class="btn-check" name="contactBy" id="contact-message" value="nachricht">
+                                <label class="choice" for="contact-message">SMS / WhatsApp</label>
+                            </div>
+                        </fieldset>
+                    </div>
+                </section>
+
+                <!-- 4) Bewerbungsunterlagen -->
+                <section class="form-section" aria-labelledby="heading-documents">
+                    <h2 class="section-title" id="heading-documents"><span class="section-number">4</span> Bewerbungsunterlagen</h2>
+
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label" for="motivation">Motivationsschreiben</label>
+                            <textarea class="form-control" id="motivation" name="motivation" rows="7" placeholder="Warum möchtest du bei uns ein Praktikum machen?"></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label" for="cv">Lebenslauf (PDF)</label>
+                            <input type="file" class="form-control" id="cv" name="cv" accept=".pdf,application/pdf">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label" for="portfolio">Link zu deinem Portfolio</label>
+                            <input type="url" class="form-control" id="portfolio" name="portfolio" placeholder="https://mein-portfolio.ch" autocomplete="url">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5) Datenschutz -->
+                <section class="form-section" aria-labelledby="heading-privacy">
+                    <h2 class="section-title" id="heading-privacy"><span class="section-number">5</span> Datenschutz</h2>
+
+                    <p class="mb-3">
+                        Lies zuerst die
+                        <a class="app-link" href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">Datenschutzbestimmungen (externer Link) &#8599;</a>.
+                    </p>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="privacy" name="privacy" value="akzeptiert">
+                        <label class="form-check-label" for="privacy">Ich akzeptiere die Datenschutzbestimmungen.</label>
+                    </div>
+                </section>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary btn-lg submit-button">
+                        <!-- Mail-Icon als SVG, es übernimmt die Textfarbe des Buttons -->
+                        <svg class="mail-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="14" rx="2"/>
+                            <path d="M3.5 6.5 12 13l8.5-6.5"/>
+                        </svg>
+                        <span>Bewerbung senden</span>
+                    </button>
+                </div>
+            </form>
+        </main>
+
+        <script src="bewerbung.js"></script>
+    </body>
+</html>

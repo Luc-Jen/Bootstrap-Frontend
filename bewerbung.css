@@ -1,0 +1,261 @@
+/* ---------- Bewerbungsformular ---------- */
+/* Farben und Buttons kommen aus styles.css, hier steht nur, was das Formular zusätzlich braucht. */
+
+/* Nicht breiter als nötig: lange Zeilen sind schwer zu lesen */
+.application {
+    max-width: 760px;
+}
+
+.application-title {
+    font-size: clamp(2.2rem, 7vw, 3.5rem);
+    font-weight: 800;
+    color: var(--app-pink);
+}
+
+/* ---------- Links mit Pseudoklassen ---------- */
+.app-link {
+    color: var(--app-blue);
+    text-decoration: none;
+    /* Unterstreichung als Hintergrund, die beim Hover von links nach rechts wächst */
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat;
+    transition: background-size 0.3s ease, color 0.2s ease;
+}
+
+.app-link:visited {
+    color: #c4a1ff;
+}
+
+.app-link:hover {
+    color: var(--app-pink);
+    background-size: 100% 2px;
+}
+
+.app-link:focus-visible {
+    outline: 2px solid var(--app-pink);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+.app-link:active {
+    color: var(--app-green);
+}
+
+.back-link {
+    display: inline-block;
+}
+
+/* ---------- Abschnitte ---------- */
+.form-section {
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-card-border-radius);
+    background: #151816;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    animation: slide-up 0.6s ease both;
+}
+
+/* Die Abschnitte erscheinen nacheinander */
+.form-section:nth-of-type(2) { animation-delay: 0.08s; }
+.form-section:nth-of-type(3) { animation-delay: 0.16s; }
+.form-section:nth-of-type(4) { animation-delay: 0.24s; }
+.form-section:nth-of-type(5) { animation-delay: 0.32s; }
+
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+}
+
+/* Der Abschnitt, in dem man gerade schreibt, leuchtet leicht */
+.form-section:focus-within {
+    border-color: var(--app-pink);
+    box-shadow: 0 0 2rem -0.8rem var(--app-pink);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.section-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: rgba(255, 205, 252, 0.15);
+    color: var(--app-pink);
+    font-size: 1rem;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.form-section:focus-within .section-number {
+    background: var(--app-pink);
+    color: #0e100f;
+    transform: scale(1.15) rotate(-8deg);
+}
+
+/* ---------- Beschriftungen und Eingabefelder ---------- */
+fieldset legend.form-label {
+    font-size: 1rem;
+}
+
+.form-label {
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+/* Die Beschriftung des aktiven Feldes wird farbig */
+.row > div:focus-within > .form-label,
+fieldset:focus-within > .form-label {
+    color: var(--app-pink);
+}
+
+.form-control {
+    padding: 0.65rem 0.9rem;
+    background-color: var(--bs-tertiary-bg);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.form-control:hover:not(:focus) {
+    border-color: rgba(255, 205, 252, 0.45);
+}
+
+.form-control:focus {
+    border-color: var(--app-pink);
+    background-color: var(--bs-tertiary-bg);
+    box-shadow: 0 0 0 0.25rem rgba(255, 205, 252, 0.2);
+    transform: translateY(-2px);
+}
+
+.form-control::placeholder {
+    color: rgba(255, 252, 225, 0.35);
+}
+
+textarea.form-control {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+/* Der "Datei auswählen"-Knopf im Upload-Feld */
+.form-control[type="file"]::file-selector-button {
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.form-control[type="file"]:hover::file-selector-button {
+    background-color: var(--app-pink);
+    color: #0e100f;
+}
+
+/* ---------- Auswahl als Pillen (Radio-Buttons) ---------- */
+.choice-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.choice {
+    padding: 0.5rem 1.2rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 999px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.choice:hover {
+    border-color: var(--app-pink);
+    transform: translateY(-2px);
+}
+
+.choice:active {
+    transform: scale(0.95);
+}
+
+/* :checked = ausgewählt. Das "+" meint das Label direkt nach dem Radio-Button. */
+.btn-check:checked + .choice {
+    border-color: var(--app-pink);
+    background: var(--app-pink);
+    color: #0e100f;
+    font-weight: 700;
+    animation: pop 0.35s ease;
+}
+
+.btn-check:focus-visible + .choice {
+    outline: 2px solid var(--app-blue);
+    outline-offset: 3px;
+}
+
+@keyframes pop {
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* ---------- Checkbox ---------- */
+.form-check-input {
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.form-check-input:hover {
+    box-shadow: 0 0 0 0.25rem rgba(255, 205, 252, 0.2);
+}
+
+.form-check-input:checked {
+    border-color: var(--app-pink);
+    background-color: var(--app-pink);
+    transform: scale(1.2);
+}
+
+.form-check-input:focus {
+    border-color: var(--app-pink);
+    box-shadow: 0 0 0 0.25rem rgba(255, 205, 252, 0.25);
+}
+
+.form-check-label {
+    cursor: pointer;
+}
+
+/* ---------- Senden-Button ---------- */
+.submit-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-inline: 2.2rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.submit-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.8rem 1.8rem -0.6rem var(--app-pink);
+}
+
+.submit-button:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.mail-icon {
+    transition: transform 0.3s ease;
+}
+
+.submit-button:hover .mail-icon {
+    transform: translateX(-3px) rotate(-12deg) scale(1.15);
+}
+
+/* Wer im System "Bewegung reduzieren" eingestellt hat, bekommt keine Animationen */
+@media (prefers-reduced-motion: reduce) {
+    .application * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

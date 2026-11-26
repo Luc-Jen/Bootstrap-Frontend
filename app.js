@@ -218,10 +218,10 @@ function searchChargingByPlz() {
 }
 
 // ---------- f) GET-Request: Google-Bildersuche ----------
-function searchWeaselImages() {
+function searchHoneyBadgerImages() {
     // GET überträgt die Daten als Key-Value-Paare in der URL (alles nach dem "?")
     const params = new URLSearchParams({
-        q: "Wiesel",      // q = der Suchbegriff
+        q: "Honigdachs",  // q = der Suchbegriff
         tbm: "isch"       // tbm=isch = Google soll die Bildersuche zeigen
     });
     // "_blank" = in einem neuen Fenster öffnen; "noopener" = die neue Seite hat keinen Zugriff auf unsere
@@ -230,7 +230,7 @@ function searchWeaselImages() {
 
 // ---------- Events ----------
 $(function () {
-    $("#weasel-btn").on("click", searchWeaselImages);
+    $("#honeybadger-btn").on("click", searchHoneyBadgerImages);
     $("#cat-btn").on("click", loadCat);
     $("#bitcoin-btn").on("click", loadBitcoin);
     $("#weather-btn").on("click", loadWeather);

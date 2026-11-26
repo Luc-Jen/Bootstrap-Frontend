@@ -217,8 +217,20 @@ function searchChargingByPlz() {
         });
 }
 
+// ---------- f) GET-Request: Google-Bildersuche ----------
+function searchWeaselImages() {
+    // GET überträgt die Daten als Key-Value-Paare in der URL (alles nach dem "?")
+    const params = new URLSearchParams({
+        q: "Wiesel",      // q = der Suchbegriff
+        tbm: "isch"       // tbm=isch = Google soll die Bildersuche zeigen
+    });
+    // "_blank" = in einem neuen Fenster öffnen; "noopener" = die neue Seite hat keinen Zugriff auf unsere
+    window.open(`https://www.google.ch/search?${params}`, "_blank", "noopener");
+}
+
 // ---------- Events ----------
 $(function () {
+    $("#weasel-btn").on("click", searchWeaselImages);
     $("#cat-btn").on("click", loadCat);
     $("#bitcoin-btn").on("click", loadBitcoin);
     $("#weather-btn").on("click", loadWeather);

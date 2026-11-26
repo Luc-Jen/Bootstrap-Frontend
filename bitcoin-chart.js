@@ -268,7 +268,7 @@
                 $chart.html(`<p class="text-danger mb-0 p-3">${msg}</p>`);
             })
             .always(function () {
-                $btn.prop("disabled", false).text("Kursverlauf neu zeichnen 🔄");
+                $btn.prop("disabled", false).text("Kursverlauf neu zeichnen");
             });
     }
 

@@ -10,7 +10,6 @@
     const RANGE_LABEL = { 1: "24 Stunden", 7: "7 Tage", 30: "30 Tage" };
 
     const state = { days: 7, cur: "usd" };
-    const cache = {};                        // pro Zeitraum und Währung nur einmal laden (die API hat ein Limit)
     let timeline = null;                     // laufende Animation, damit wir sie beim Neuzeichnen stoppen können
 
     const $chart = $("#btc-chart");
@@ -49,16 +48,58 @@
     }
 
     // ---------- Daten holen ----------
-    function fetchPrices() {
-        const key = `${state.cur}-${state.days}`;
-        if (cache[key]) {
-            return $.Deferred().resolve(cache[key]).promise();
+    // CoinGecko erlaubt ohne API-Key nur wenige Anfragen pro Minute. Deshalb speichern wir die Daten im Browser
+    // (auch über ein Neuladen hinweg) und machen nach einer Sperre eine Pause, statt weiter anzufragen.
+    const MAX_AGE = 5 * 60 * 1000;           // 5 Minuten gelten die Daten als aktuell
+    const PAUSE = 60 * 1000;                 // CoinGecko sagt bei einer Sperre: nach 60 Sekunden wieder probieren
+
+    function readStore(key) {
+        try {
+            return JSON.parse(localStorage.getItem(key));
+        } catch (e) {
+            return null;
         }
+    }
+
+    function writeStore(key, value) {
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) { /* Speichern nicht möglich: kein Problem */ }
+    }
+
+    function fetchPrices() {
+        const key = `btc-${state.cur}-${state.days}`;
+        const saved = readStore(key);
+        if (saved && Date.now() - saved.time < MAX_AGE) {
+            return $.Deferred().resolve(saved.prices).promise();
+        }
+
+        // Gesperrt: gar nicht erst anfragen. Wenn es ältere Daten gibt, zeigen wir diese.
+        const blockedUntil = readStore("btc-blocked-until") || 0;
+        const fallback = function () {
+            return saved
+                ? $.Deferred().resolve(saved.prices).promise()
+                : $.Deferred().reject({ limit: true }).promise();
+        };
+        if (Date.now() < blockedUntil) {
+            return fallback();
+        }
+
         const url = `https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=${state.cur}&days=${state.days}`;
-        return $.getJSON(url).then(function (data) {
-            cache[key] = data.prices;
-            return data.prices;
-        });
+        return $.getJSON(url).then(
+            function (data) {
+                writeStore(key, { time: Date.now(), prices: data.prices });
+                return data.prices;
+            },
+            function (xhr) {
+                // Bei "429 Too Many Requests" fehlt der CORS-Header: der Browser meldet dann nur Status 0
+                if (xhr.status === 429 || xhr.status === 0) {
+                    writeStore("btc-blocked-until", Date.now() + PAUSE);
+                    return fallback();
+                }
+                return $.Deferred().reject(xhr).promise();
+            }
+        );
     }
 
     // Text am linken oder rechten Rand nach innen ausrichten, damit er nicht abgeschnitten wird
@@ -262,8 +303,8 @@
                 }
             })
             .fail(function (xhr) {
-                const msg = xhr.status === 429
-                    ? "Zu viele Anfragen an CoinGecko. Bitte kurz warten und nochmal klicken."
+                const msg = xhr.limit
+                    ? "CoinGecko erlaubt gerade keine weiteren Anfragen (oder es gibt keine Verbindung). Bitte in einer Minute nochmal klicken."
                     : "Kursverlauf konnte nicht geladen werden.";
                 $chart.html(`<p class="text-danger mb-0 p-3">${msg}</p>`);
             })

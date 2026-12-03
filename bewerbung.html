@@ -33,9 +33,9 @@
                 <p class="text-body-secondary mb-0">Schön, dass du dabei sein willst. Alle Felder sind Pflicht, ausser sie sind als freiwillig markiert.</p>
             </header>
 
-            <!-- Der Endpoint zur Speicherung folgt später (dann kommt hier action="..." dazu).
+            <!-- action = Endpoint bei webhook.site, der die Daten speichert (zum Testen, nur erfundene Daten senden).
                  multipart/form-data ist nötig, damit die PDF-Datei mitgeschickt werden kann. -->
-            <form id="application-form" method="post" enctype="multipart/form-data">
+            <form id="application-form" action="https://webhook.site/0fbaede2-f821-42e3-a576-8a7aec25adba" method="post" enctype="multipart/form-data">
 
                 <!-- 1) Persönliche Angaben -->
                 <section class="form-section" aria-labelledby="heading-person">
@@ -188,10 +188,6 @@
                         <div class="invalid-feedback">Ohne Zustimmung können wir deine Bewerbung nicht annehmen.</div>
                     </div>
                 </section>
-
-                <div class="alert alert-success text-center" id="success-message" role="status" hidden>
-                    <strong>Alle Angaben sind gültig.</strong> Gesendet wird noch nichts, der Speicher-Endpoint folgt später.
-                </div>
 
                 <div class="text-center">
                     <button type="submit" class="btn btn-primary btn-lg submit-button">

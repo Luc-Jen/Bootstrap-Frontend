@@ -6,7 +6,6 @@ const birthdate = document.getElementById("birthdate");
 const motivation = document.getElementById("motivation");
 const counter = document.getElementById("motivation-counter");
 const cv = document.getElementById("cv");
-const success = document.getElementById("success-message");
 const MAX_PDF_SIZE = 5 * 1024 * 1024;     // 5 MB
 
 // Statt der Sprechblasen des Browsers zeigen wir die Fehler mit Bootstrap an.
@@ -36,16 +35,12 @@ cv.addEventListener("change", function () {
 });
 
 form.addEventListener("submit", function (event) {
-    // Es gibt noch keinen Endpoint zur Speicherung (folgt später), deshalb wird nichts abgeschickt
-    event.preventDefault();
     form.classList.add("was-validated");
 
-    const valid = form.checkValidity();
-    success.hidden = !valid;
-    if (valid) {
-        success.scrollIntoView({ behavior: "smooth", block: "center" });
-        return;
+    if (form.checkValidity()) {
+        return;                      // alles gültig: der Browser schickt das Formular ab
     }
+    event.preventDefault();          // etwas ist ungültig: nicht senden
 
     // Zum ersten Fehler springen und ihn kurz wackeln lassen
     const first = form.querySelector(":invalid:not(fieldset)");
@@ -55,9 +50,4 @@ form.addEventListener("submit", function (event) {
     box.classList.remove("shake");
     void box.offsetWidth;                 // startet die Animation auch beim zweiten Mal neu
     box.classList.add("shake");
-});
-
-// Sobald man wieder etwas ändert, verschwindet die Erfolgsmeldung
-form.addEventListener("input", function () {
-    success.hidden = true;
 });

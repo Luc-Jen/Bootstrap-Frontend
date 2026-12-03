@@ -120,8 +120,8 @@ a:focus-visible { outline: 3px solid #6cc4ef; outline-offset: 4px; }
   </div>
   <h1 aria-label="Danke!"><span style="--i:0">D</span><span style="--i:1">a</span><span style="--i:2">n</span><span style="--i:3">k</span><span style="--i:4">e</span><span style="--i:5">!</span></h1>
   <p>Deine Bewerbung ist angekommen. Wir melden uns bald bei dir.</p>
-  <!-- zwei Schritte im Verlauf zurück: Danke-Seite -> Formular -> Homepage -->
-  <a href="javascript:history.go(-2)">Zurück zur Homepage</a>
+  <!-- normaler Link: webhook.site blockiert JavaScript. Die Adresse ist die von Live Server in VS Code. -->
+  <a href="http://127.0.0.1:5500/index.html">Zurück zur Homepage</a>
 </main>
 </body>
 </html>

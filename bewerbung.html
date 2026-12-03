@@ -30,7 +30,7 @@
 
             <header class="text-center my-4">
                 <h1 class="application-title">Praktikum bewerben</h1>
-                <p class="text-body-secondary mb-0">Schön, dass du dabei sein willst. Fülle die fünf Abschnitte aus.</p>
+                <p class="text-body-secondary mb-0">Schön, dass du dabei sein willst. Alle Felder sind Pflicht, ausser sie sind als freiwillig markiert.</p>
             </header>
 
             <!-- Der Endpoint zur Speicherung folgt später (dann kommt hier action="..." dazu).
@@ -45,7 +45,7 @@
                         <fieldset class="col-12">
                             <legend class="form-label">Geschlecht</legend>
                             <div class="choice-group">
-                                <input type="radio" class="btn-check" name="gender" id="gender-female" value="weiblich">
+                                <input type="radio" class="btn-check" name="gender" id="gender-female" value="weiblich" required>
                                 <label class="choice" for="gender-female">Frau</label>
 
                                 <input type="radio" class="btn-check" name="gender" id="gender-male" value="maennlich">
@@ -57,20 +57,27 @@
                                 <input type="radio" class="btn-check" name="gender" id="gender-none" value="keine-angabe">
                                 <label class="choice" for="gender-none">Keine Angabe</label>
                             </div>
+                            <div class="invalid-feedback">Bitte wähle eine Option.</div>
                         </fieldset>
 
                         <div class="col-sm-6">
                             <label class="form-label" for="first-name">Vorname</label>
-                            <input type="text" class="form-control" id="first-name" name="firstName" autocomplete="given-name">
+                            <input type="text" class="form-control" id="first-name" name="firstName" autocomplete="given-name"
+                                required maxlength="50" pattern="\p{L}[\p{L} .'’\-]{1,49}">
+                            <div class="invalid-feedback">Bitte gib deinen Vornamen ein (mindestens 2 Buchstaben, keine Zahlen).</div>
                         </div>
                         <div class="col-sm-6">
                             <label class="form-label" for="last-name">Name</label>
-                            <input type="text" class="form-control" id="last-name" name="lastName" autocomplete="family-name">
+                            <input type="text" class="form-control" id="last-name" name="lastName" autocomplete="family-name"
+                                required maxlength="50" pattern="\p{L}[\p{L} .'’\-]{1,49}">
+                            <div class="invalid-feedback">Bitte gib deinen Namen ein (mindestens 2 Buchstaben, keine Zahlen).</div>
                         </div>
 
                         <div class="col-sm-6 col-md-5">
                             <label class="form-label" for="birthdate">Geburtsdatum</label>
-                            <input type="date" class="form-control" id="birthdate" name="birthdate" autocomplete="bday">
+                            <input type="date" class="form-control" id="birthdate" name="birthdate" autocomplete="bday"
+                                required min="1950-01-01" max="2012-12-31">
+                            <div class="invalid-feedback">Bitte wähle ein gültiges Datum. Du musst mindestens 14 Jahre alt sein.</div>
                         </div>
                     </div>
                 </section>
@@ -82,17 +89,23 @@
                     <div class="row g-3">
                         <div class="col-12">
                             <label class="form-label" for="street">Strasse und Nr.</label>
-                            <input type="text" class="form-control" id="street" name="street" autocomplete="street-address">
+                            <input type="text" class="form-control" id="street" name="street" autocomplete="street-address"
+                                required maxlength="80" placeholder="Bahnhofstrasse 12" pattern="\p{L}[\p{L}\d .'’\-\/]*\s\d{1,4}\s?[a-zA-Z]?">
+                            <div class="invalid-feedback">Bitte gib Strasse und Hausnummer ein, z. B. Bahnhofstrasse 12.</div>
                         </div>
 
                         <!-- PLZ ist kurz, der Ort braucht mehr Platz -->
                         <div class="col-4 col-sm-3">
                             <label class="form-label" for="zip">PLZ</label>
-                            <input type="text" class="form-control" id="zip" name="zip" inputmode="numeric" autocomplete="postal-code">
+                            <input type="text" class="form-control" id="zip" name="zip" inputmode="numeric" autocomplete="postal-code"
+                                required maxlength="4" pattern="[1-9]\d{3}">
+                            <div class="invalid-feedback">4 Ziffern, z. B. 8400.</div>
                         </div>
                         <div class="col-8 col-sm-9">
                             <label class="form-label" for="city">Ort</label>
-                            <input type="text" class="form-control" id="city" name="city" autocomplete="address-level2">
+                            <input type="text" class="form-control" id="city" name="city" autocomplete="address-level2"
+                                required maxlength="50" pattern="\p{L}[\p{L} .'’\-\/]{1,49}">
+                            <div class="invalid-feedback">Bitte gib deinen Ort ein.</div>
                         </div>
                     </div>
                 </section>
@@ -104,17 +117,21 @@
                     <div class="row g-3">
                         <div class="col-md-7">
                             <label class="form-label" for="email">E-Mail</label>
-                            <input type="email" class="form-control" id="email" name="email" placeholder="name@beispiel.ch" autocomplete="email">
+                            <input type="email" class="form-control" id="email" name="email" placeholder="name@beispiel.ch" autocomplete="email"
+                                required maxlength="100" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}">
+                            <div class="invalid-feedback">Bitte gib eine gültige E-Mail-Adresse ein, z. B. name@beispiel.ch.</div>
                         </div>
                         <div class="col-sm-8 col-md-5">
                             <label class="form-label" for="mobile">Handy-Nummer</label>
-                            <input type="tel" class="form-control" id="mobile" name="mobile" placeholder="079 123 45 67" autocomplete="tel">
+                            <input type="tel" class="form-control" id="mobile" name="mobile" placeholder="079 123 45 67" autocomplete="tel"
+                                required maxlength="20" pattern="(\+41|0041|0)\s?7[5-9](\s?\d){7}">
+                            <div class="invalid-feedback">Schweizer Handy-Nummer, z. B. 079 123 45 67 oder +41 79 123 45 67.</div>
                         </div>
 
                         <fieldset class="col-12">
                             <legend class="form-label">Bevorzugte Art der Kontaktaufnahme</legend>
                             <div class="choice-group">
-                                <input type="radio" class="btn-check" name="contactBy" id="contact-email" value="email">
+                                <input type="radio" class="btn-check" name="contactBy" id="contact-email" value="email" required>
                                 <label class="choice" for="contact-email">E-Mail</label>
 
                                 <input type="radio" class="btn-check" name="contactBy" id="contact-phone" value="telefon">
@@ -123,6 +140,7 @@
                                 <input type="radio" class="btn-check" name="contactBy" id="contact-message" value="nachricht">
                                 <label class="choice" for="contact-message">SMS / WhatsApp</label>
                             </div>
+                            <div class="invalid-feedback">Wie sollen wir dich kontaktieren?</div>
                         </fieldset>
                     </div>
                 </section>
@@ -134,17 +152,23 @@
                     <div class="row g-3">
                         <div class="col-12">
                             <label class="form-label" for="motivation">Motivationsschreiben</label>
-                            <textarea class="form-control" id="motivation" name="motivation" rows="7" placeholder="Warum möchtest du bei uns ein Praktikum machen?"></textarea>
+                            <textarea class="form-control" id="motivation" name="motivation" rows="7" placeholder="Warum möchtest du bei uns ein Praktikum machen?"
+                                required minlength="100" maxlength="2000" aria-describedby="motivation-counter"></textarea>
+                            <div class="invalid-feedback">Bitte schreibe mindestens 100 Zeichen.</div>
+                            <div class="form-text text-end" id="motivation-counter">0 / 2000 Zeichen (mindestens 100)</div>
                         </div>
 
                         <div class="col-12">
                             <label class="form-label" for="cv">Lebenslauf (PDF)</label>
-                            <input type="file" class="form-control" id="cv" name="cv" accept=".pdf,application/pdf">
+                            <input type="file" class="form-control" id="cv" name="cv" accept=".pdf,application/pdf" required>
+                            <div class="invalid-feedback">Bitte lade eine PDF-Datei hoch (höchstens 5 MB).</div>
                         </div>
 
                         <div class="col-12">
-                            <label class="form-label" for="portfolio">Link zu deinem Portfolio</label>
-                            <input type="url" class="form-control" id="portfolio" name="portfolio" placeholder="https://mein-portfolio.ch" autocomplete="url">
+                            <label class="form-label" for="portfolio">Link zu deinem Portfolio <span class="fw-normal text-body-secondary">(freiwillig)</span></label>
+                            <input type="url" class="form-control" id="portfolio" name="portfolio" placeholder="https://mein-portfolio.ch" autocomplete="url"
+                                maxlength="200" pattern="https?://.+\..+">
+                            <div class="invalid-feedback">Der Link muss mit http:// oder https:// beginnen, z. B. https://mein-portfolio.ch.</div>
                         </div>
                     </div>
                 </section>
@@ -159,10 +183,15 @@
                     </p>
 
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="privacy" name="privacy" value="akzeptiert">
+                        <input class="form-check-input" type="checkbox" id="privacy" name="privacy" value="akzeptiert" required>
                         <label class="form-check-label" for="privacy">Ich akzeptiere die Datenschutzbestimmungen.</label>
+                        <div class="invalid-feedback">Ohne Zustimmung können wir deine Bewerbung nicht annehmen.</div>
                     </div>
                 </section>
+
+                <div class="alert alert-success text-center" id="success-message" role="status" hidden>
+                    <strong>Alle Angaben sind gültig.</strong> Gesendet wird noch nichts, der Speicher-Endpoint folgt später.
+                </div>
 
                 <div class="text-center">
                     <button type="submit" class="btn btn-primary btn-lg submit-button">

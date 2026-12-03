@@ -125,7 +125,8 @@ fieldset:focus-within > .form-label {
     transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.form-control:hover:not(:focus) {
+/* Der Hover-Rahmen gilt nur für noch ungeprüfte Felder, damit er Rot und Grün nicht überschreibt */
+form:not(.was-validated) .form-control:hover:not(:focus, :user-invalid, :user-valid) {
     border-color: rgba(255, 205, 252, 0.45);
 }
 
@@ -250,6 +251,58 @@ textarea.form-control {
 
 .submit-button:hover .mail-icon {
     transform: translateX(-3px) rotate(-12deg) scale(1.15);
+}
+
+/* ---------- Validierung ---------- */
+/* :user-invalid / :user-valid greifen erst, nachdem man das Feld bedient hat. So ist nicht alles schon
+   beim Laden rot. Nach dem Klick auf "Senden" übernimmt zusätzlich Bootstraps .was-validated. */
+.form-control:user-invalid,
+.form-check-input:user-invalid {
+    border-color: var(--bs-form-invalid-border-color);
+}
+
+.form-control:user-invalid:focus {
+    border-color: var(--bs-form-invalid-border-color);
+    box-shadow: 0 0 0 0.25rem rgba(var(--bs-danger-rgb), 0.25);
+}
+
+.form-control:user-valid,
+.form-control:user-valid:focus {
+    border-color: var(--bs-form-valid-border-color);
+}
+
+/* Fehlertext unter dem Feld einblenden */
+.form-control:user-invalid ~ .invalid-feedback,
+.form-check-input:user-invalid ~ .invalid-feedback,
+fieldset:has(.btn-check:user-invalid) .invalid-feedback,
+.was-validated fieldset:has(.btn-check:invalid) .invalid-feedback {
+    display: block;
+}
+
+.invalid-feedback {
+    animation: slide-up 0.3s ease;
+}
+
+/* Auswahl-Pillen rot umranden, wenn noch nichts gewählt ist */
+.btn-check:user-invalid + .choice,
+.was-validated .btn-check:invalid + .choice {
+    border-color: var(--bs-form-invalid-border-color);
+}
+
+/* Das freiwillige Portfolio-Feld bleibt neutral, solange es leer ist */
+.was-validated #portfolio:placeholder-shown {
+    border-color: var(--bs-border-color);
+    background-image: none;
+}
+
+/* Der erste Fehler wackelt kurz */
+.shake {
+    animation: shake 0.45s ease;
+}
+
+@keyframes shake {
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
 }
 
 /* Wer im System "Bewegung reduzieren" eingestellt hat, bekommt keine Animationen */

@@ -6,6 +6,7 @@ const WINT_LON = 8.7237;
 
 const CAT_URL = "https://api.thecatapi.com/v1/images/search";
 const BITCOIN_URL = "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,chf";
+const BITCOIN_BACKUP_URL = "https://api.coinbase.com/v2/exchange-rates?currency=BTC";
 const WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
     + `?latitude=${LAT}&longitude=${LON}`
     + "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum"
@@ -36,18 +37,29 @@ function loadCat() {
 }
 
 // ---------- b) Bitcoin-Preis ----------
+// CoinGecko erlaubt nur wenige Anfragen pro Minute. Klappt es nicht, fragen wir Coinbase.
 function loadBitcoin() {
     const $output = $("#bitcoin-output");
+    const show = function (usd, chf) {
+        const fmt = (value) => Math.round(value).toLocaleString("de-CH");
+        render($output, $("<div>").append(
+            $("<p>").addClass("mb-1").text(`$ ${fmt(usd)}`),
+            $("<p>").addClass("mb-0").text(`CHF ${fmt(chf)}`)
+        ));
+    };
+
     $.getJSON(BITCOIN_URL)
         .done(function (data) {
-            const fmt = (value) => value.toLocaleString("de-CH");
-            render($output, $("<div>").append(
-                $("<p>").addClass("mb-1").text(`$ ${fmt(data.bitcoin.usd)}`),
-                $("<p>").addClass("mb-0").text(`CHF ${fmt(data.bitcoin.chf)}`)
-            ));
+            show(data.bitcoin.usd, data.bitcoin.chf);
         })
         .fail(function () {
-            showError($output, "Bitcoin-Preis konnte nicht geladen werden.");
+            $.getJSON(BITCOIN_BACKUP_URL)
+                .done(function (result) {
+                    show(Number(result.data.rates.USD), Number(result.data.rates.CHF));
+                })
+                .fail(function () {
+                    showError($output, "Bitcoin-Preis konnte nicht geladen werden.");
+                });
         });
 }
 

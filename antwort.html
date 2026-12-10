@@ -17,6 +17,7 @@ body { min-height: 100vh; display: flex; align-items: center; justify-content: c
 .b4 { width: 240px; height: 80px; right: 10%; bottom: 10%; background: linear-gradient(90deg, #ff8ad8, #ffb067); animation-delay: -1s; }
 @keyframes float { to { transform: translate(30px, -40px) rotate(25deg); } }
 
+.plane, .wave, .confetti i { pointer-events: none; }
 main { position: relative; z-index: 2; padding: 24px; }
 
 /* Papierflieger fliegt in einem Bogen durchs Bild */
@@ -120,7 +121,7 @@ a:focus-visible { outline: 3px solid #6cc4ef; outline-offset: 4px; }
   </div>
   <h1 aria-label="Danke!"><span style="--i:0">D</span><span style="--i:1">a</span><span style="--i:2">n</span><span style="--i:3">k</span><span style="--i:4">e</span><span style="--i:5">!</span></h1>
   <p>Deine Bewerbung ist angekommen. Wir melden uns bald bei dir.</p>
-  <!-- normaler Link: webhook.site blockiert JavaScript. Die Adresse ist die von Live Server in VS Code. -->
+  <!-- normaler Link, weil webhook.site JavaScript blockiert -->
   <a href="https://luc-jen.github.io/Bootstrap-Frontend/">Zurück zur Homepage</a>
 </main>
 </body>
